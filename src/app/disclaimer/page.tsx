@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Financial & Tax Disclaimer",
   description:
-    "Important disclaimer regarding tax estimates, calculators, and educational content on SoleSumm.",
+    "Important disclaimer regarding tax estimates, calculators, and educational content on SoleSum.",
 };
 
 export default function DisclaimerPage() {
@@ -14,7 +14,7 @@ export default function DisclaimerPage() {
           Financial &amp; Tax Disclaimer
         </h1>
         <p className="text-sm leading-relaxed text-slate-600">
-          All calculators, articles, and examples on SoleSumm are provided strictly for general
+          All calculators, articles, and examples on SoleSum are provided strictly for general
           informational and educational planning purposes. They do not constitute professional tax,
           accounting, financial, or legal advice.
         </p>
@@ -27,7 +27,7 @@ export default function DisclaimerPage() {
         </p>
         <h2 className="text-lg font-bold text-slate-900">Affiliate Disclosure</h2>
         <p className="text-sm leading-relaxed text-slate-600">
-          SoleSumm participates in affiliate marketing programs. We may earn a commission when you
+          SoleSum participates in affiliate marketing programs. We may earn a commission when you
           sign up for a product through partner links on our site, at no additional cost to you.
         </p>
       </article>

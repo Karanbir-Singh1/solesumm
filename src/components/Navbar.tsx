@@ -27,7 +27,7 @@ export function Navbar() {
             <Calculator className="h-5 w-5" />
           </span>
           <span className="text-lg">
-            Sole<span className="text-emerald-600">Summ</span>
+            Sole<span className="text-emerald-600">Sum</span>
           </span>
           <span className="hidden rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 sm:inline-block">
             US &amp; UK

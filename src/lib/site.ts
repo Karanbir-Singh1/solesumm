@@ -22,12 +22,12 @@ export interface AffiliateOffer {
 }
 
 export const SITE_CONFIG = {
-  name: "SoleSumm",
+  name: "SoleSum",
   tagline: "Smart Tax, Rate & Money Tools for US & UK Freelancers",
   description:
     "Free tax calculators, freelance rate estimators, invoice generator, and practical money guides built for US 1099 contractors and UK sole traders.",
-  url: "https://solesumm.com",
-  email: "hello@solesumm.com",
+  url: "https://solesum.com",
+  email: "hello@solesum.com",
   // Replace with your Google AdSense publisher ID once approved (e.g. "ca-pub-XXXXXXXXXXXXXXXX")
   adsensePublisherId: "",
 };

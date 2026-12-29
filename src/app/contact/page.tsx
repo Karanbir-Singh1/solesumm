@@ -3,9 +3,9 @@ import { Mail } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact SoleSumm",
+  title: "Contact SoleSum",
   description:
-    "Get in touch with the SoleSumm team for calculator feedback, tax threshold updates, or partnership inquiries.",
+    "Get in touch with the SoleSum team for calculator feedback, tax threshold updates, or partnership inquiries.",
 };
 
 export default function ContactPage() {

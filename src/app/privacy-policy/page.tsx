@@ -4,7 +4,7 @@ import { SITE_CONFIG } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "SoleSumm Privacy Policy explaining how browser-side calculations, analytics, and advertising cookies work.",
+    "SoleSum Privacy Policy explaining how browser-side calculations, analytics, and advertising cookies work.",
 };
 
 export default function PrivacyPolicyPage() {

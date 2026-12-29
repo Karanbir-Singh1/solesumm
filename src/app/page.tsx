@@ -202,7 +202,7 @@ export default function HomePage() {
         {/* Trust strip */}
         <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
           <h2 className="text-lg font-bold text-slate-900">
-            Why self-employed professionals use SoleSumm
+            Why self-employed professionals use SoleSum
           </h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-3">
             {[

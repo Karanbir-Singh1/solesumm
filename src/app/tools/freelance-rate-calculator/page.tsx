@@ -28,7 +28,7 @@ export default function FreelanceRateCalculatorPage() {
             same taxes as an employee.
           </p>
           <p className="text-sm leading-relaxed text-slate-600">
-            Instead, SoleSumm uses a realistic utilization formula:
+            Instead, SoleSum uses a realistic utilization formula:
           </p>
           <div className="rounded-xl bg-slate-50 p-4 font-mono text-xs text-slate-800">
             Required Revenue = (Target Take-Home ÷ (1 - Effective Tax Rate) + Annual Expenses) ×

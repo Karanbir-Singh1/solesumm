@@ -13,7 +13,7 @@ export function Footer() {
                 <Calculator className="h-4 w-4" />
               </span>
               <span className="text-lg">
-                Sole<span className="text-emerald-400">Summ</span>
+                Sole<span className="text-emerald-400">Sum</span>
               </span>
             </Link>
             <p className="text-sm leading-relaxed text-slate-400">
@@ -87,7 +87,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/about" className="text-slate-400 transition hover:text-emerald-400">
-                  About SoleSumm
+                  About SoleSum
                 </Link>
               </li>
               <li>
@@ -116,7 +116,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex sm:items-center sm:justify-between">
-          <p>© 2026 SoleSumm. All rights reserved.</p>
+          <p>© 2026 SoleSum. All rights reserved.</p>
           <p className="mt-2 sm:mt-0">
             Estimates are for educational planning only and do not constitute formal tax or legal advice.
           </p>
