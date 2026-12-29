@@ -3,9 +3,17 @@
 import { useState } from "react";
 import { formatCurrency } from "@/lib/site";
 
-export function UkSelfAssessmentCalculator() {
-  const [grossTurnover, setGrossTurnover] = useState(65000);
-  const [allowableExpenses, setAllowableExpenses] = useState(7500);
+interface UkSelfAssessmentCalculatorProps {
+  initialTurnover?: number;
+  initialExpenses?: number;
+}
+
+export function UkSelfAssessmentCalculator({
+  initialTurnover = 65000,
+  initialExpenses = 7500,
+}: UkSelfAssessmentCalculatorProps = {}) {
+  const [grossTurnover, setGrossTurnover] = useState(initialTurnover);
+  const [allowableExpenses, setAllowableExpenses] = useState(initialExpenses);
   const [pensionContribution, setPensionContribution] = useState(3000);
   const [studentLoanPlan, setStudentLoanPlan] = useState<"none" | "plan1" | "plan2" | "plan4">(
     "none"

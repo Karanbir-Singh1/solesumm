@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ToolLayout } from "@/components/ToolLayout";
 import { Us1099TaxCalculator } from "@/components/calculators/Us1099TaxCalculator";
+import { US_STATE_TAX_PROFILES } from "@/lib/seo-pages";
 
 export const metadata: Metadata = {
   title: "US 1099 Self-Employment & Quarterly Tax Calculator",
@@ -50,6 +52,20 @@ export default function Us1099TaxCalculatorPage() {
             least 100% of your prior year&apos;s tax liability (110% if AGI exceeded $150,000)
             usually satisfies the IRS safe harbor rule and avoids underpayment penalties.
           </p>
+          <h3 className="text-base font-bold text-slate-900">
+            US 1099 Tax Calculators by State
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {US_STATE_TAX_PROFILES.map((s) => (
+              <Link
+                key={s.slug}
+                href={`/tools/us-1099-tax-calculator/${s.slug}`}
+                className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-emerald-300 hover:text-emerald-700"
+              >
+                {s.name} ({s.estStateRate}% state tax)
+              </Link>
+            ))}
+          </div>
         </>
       }
       faqs={[

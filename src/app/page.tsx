@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen, Calculator, CheckCircle2, Globe2, ShieldCheck } f
 import { AdSlot } from "@/components/AdSlot";
 import { AffiliateCard } from "@/components/AffiliateCard";
 import { TOOLS } from "@/lib/site";
+import { UK_INCOME_PROFILES, US_STATE_TAX_PROFILES } from "@/lib/seo-pages";
 
 const FEATURED_GUIDES = [
   {
@@ -159,6 +160,49 @@ export default function HomePage() {
         </section>
 
         <AffiliateCard region="both" />
+
+        {/* Popular US State & UK Profit Shortcuts */}
+        <section className="grid gap-5 md:grid-cols-2">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+            <h2 className="text-base font-bold text-slate-900">
+              US 1099 Tax Calculators by State
+            </h2>
+            <p className="mt-1 text-xs text-slate-500">
+              Pre-filled with each state&apos;s estimated income tax rate and local 1099 rules.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {US_STATE_TAX_PROFILES.map((s) => (
+                <Link
+                  key={s.slug}
+                  href={`/tools/us-1099-tax-calculator/${s.slug}`}
+                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-emerald-300 hover:text-emerald-700"
+                >
+                  {s.name} 1099 Tax
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+            <h2 className="text-base font-bold text-slate-900">
+              UK Sole Trader Tax by Profit Level
+            </h2>
+            <p className="mt-1 text-xs text-slate-500">
+              Instant HMRC Income Tax, Class 4 NI &amp; Payments on Account breakdowns.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {UK_INCOME_PROFILES.map((p) => (
+                <Link
+                  key={p.slug}
+                  href={`/tools/uk-self-assessment-calculator/${p.slug}`}
+                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-emerald-300 hover:text-emerald-700"
+                >
+                  {p.label} UK Tax
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* Guides Section */}
         <section>

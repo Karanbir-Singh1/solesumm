@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ToolLayout } from "@/components/ToolLayout";
 import { UkSelfAssessmentCalculator } from "@/components/calculators/UkSelfAssessmentCalculator";
+import { UK_INCOME_PROFILES } from "@/lib/seo-pages";
 
 export const metadata: Metadata = {
   title: "UK Self-Assessment & Class 4 National Insurance Calculator",
@@ -48,6 +50,20 @@ export default function UkSelfAssessmentCalculatorPage() {
             payment includes 100% of the year just ended <em>plus</em> an extra 50% advance toward
             the following year. Planning for this ahead of time prevents a cash-flow shock.
           </p>
+          <h3 className="text-base font-bold text-slate-900">
+            Popular UK Sole Trader Profit Breakdowns
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {UK_INCOME_PROFILES.map((p) => (
+              <Link
+                key={p.slug}
+                href={`/tools/uk-self-assessment-calculator/${p.slug}`}
+                className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-emerald-300 hover:text-emerald-700"
+              >
+                {p.label} Profit Tax
+              </Link>
+            ))}
+          </div>
         </>
       }
       faqs={[

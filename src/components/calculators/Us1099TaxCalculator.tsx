@@ -46,11 +46,21 @@ function calcFederalIncomeTax(taxableIncome: number, status: FilingStatus): numb
   return tax;
 }
 
-export function Us1099TaxCalculator() {
-  const [gross1099, setGross1099] = useState(95000);
+interface Us1099TaxCalculatorProps {
+  initialGross?: number;
+  initialStateTaxRate?: number;
+  stateLabel?: string;
+}
+
+export function Us1099TaxCalculator({
+  initialGross = 95000,
+  initialStateTaxRate = 5,
+  stateLabel,
+}: Us1099TaxCalculatorProps = {}) {
+  const [gross1099, setGross1099] = useState(initialGross);
   const [expenses, setExpenses] = useState(12000);
   const [filingStatus, setFilingStatus] = useState<FilingStatus>("single");
-  const [stateTaxRate, setStateTaxRate] = useState(5);
+  const [stateTaxRate, setStateTaxRate] = useState(initialStateTaxRate);
   const [includeQbi, setIncludeQbi] = useState(true);
 
   const netProfit = Math.max(0, gross1099 - expenses);
@@ -126,7 +136,8 @@ export function Us1099TaxCalculator() {
 
           <label className="block">
             <span className="text-xs font-semibold text-slate-700">
-              Est. State Income Tax Rate ({stateTaxRate}%)
+              {stateLabel ? `${stateLabel} State Tax Rate` : "Est. State Income Tax Rate"} (
+              {stateTaxRate}%)
             </span>
             <input
               type="range"

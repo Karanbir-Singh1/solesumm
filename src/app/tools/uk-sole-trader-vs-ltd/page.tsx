@@ -1,0 +1,59 @@
+import type { Metadata } from "next";
+import { ToolLayout } from "@/components/ToolLayout";
+import { UkSoleTraderVsLtdCalculator } from "@/components/calculators/UkSoleTraderVsLtdCalculator";
+
+export const metadata: Metadata = {
+  title: "UK Sole Trader vs. Limited Company Calculator",
+  description:
+    "Compare UK Sole Trader Income Tax & Class 4 NI against Limited Company Corporation Tax, director salary, and dividend tax to see which keeps more money.",
+};
+
+export default function UkSoleTraderVsLtdPage() {
+  return (
+    <ToolLayout
+      title="UK Sole Trader vs. Limited Company Calculator"
+      subtitle="Compare your net take-home pay as a UK Sole Trader versus operating through a Limited Company (salary + dividends) after accountancy fees."
+      region="uk"
+      badge="United Kingdom (Sole Trader vs Ltd)"
+      adSlotPrefix="uk-st-vs-ltd"
+      guideContent={
+        <>
+          <h2 className="text-xl font-bold text-slate-900">
+            Sole Trader vs. Limited Company: The Key Differences
+          </h2>
+          <p className="text-sm leading-relaxed text-slate-600">
+            With UK Corporation Tax ranging from <strong>19% to 25%</strong>, Employer National
+            Insurance on director salaries above £5,000, and higher dividend tax rates, the tax
+            gap between a Sole Trader and a Limited Company is narrower than it used to be.
+          </p>
+          <ul className="list-disc space-y-2 pl-5 text-sm text-slate-600">
+            <li>
+              <strong>Below £45,000 profit:</strong> Sole Trader is often simpler and leaves you
+              with similar or higher take-home pay once extra Ltd accountancy fees (£1,000–£1,800/yr)
+              are included.
+            </li>
+            <li>
+              <strong>Above £50,000–£60,000 profit:</strong> A Limited Company lets you control
+              when you draw dividends, leave surplus cash in the company, or make tax-efficient
+              employer pension contributions straight from company profits.
+            </li>
+          </ul>
+        </>
+      }
+      faqs={[
+        {
+          question: "At what profit should I switch from Sole Trader to Limited Company?",
+          answer:
+            "Many UK accountants recommend reviewing incorporation once annual profit consistently exceeds £50,000–£60,000, or earlier if you need limited liability protection or enterprise B2B contracts.",
+        },
+        {
+          question: "Does this calculator assume all profits are withdrawn?",
+          answer:
+            "Yes—it models extracting 100% of post-tax profits as dividends. If you retain profits in the company or contribute to a SIPP directly from the company, a Limited Company can be even more tax-efficient.",
+        },
+      ]}
+    >
+      <UkSoleTraderVsLtdCalculator />
+    </ToolLayout>
+  );
+}

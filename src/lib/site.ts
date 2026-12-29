@@ -83,6 +83,36 @@ export const TOOLS: ToolMeta[] = [
     badge: "US & UK",
     category: "Billing",
   },
+  {
+    slug: "uk-vat-calculator",
+    title: "UK VAT Calculator (Add & Remove 20% VAT)",
+    shortTitle: "UK VAT Calculator",
+    description:
+      "Add 20% standard or 5% reduced UK VAT to quotes, or reverse-calculate VAT from gross UK client invoices.",
+    region: "uk",
+    badge: "UK Only",
+    category: "Tax",
+  },
+  {
+    slug: "hourly-to-salary-calculator",
+    title: "Hourly to Salary & Day Rate Converter",
+    shortTitle: "Hourly to Salary",
+    description:
+      "Convert hourly rates to annual salary or salary to hourly, daily, weekly, and monthly pay in USD ($) or GBP (£).",
+    region: "both",
+    badge: "US & UK",
+    category: "Pricing",
+  },
+  {
+    slug: "uk-sole-trader-vs-ltd",
+    title: "UK Sole Trader vs. Limited Company Calculator",
+    shortTitle: "UK Sole Trader vs. Ltd",
+    description:
+      "Compare UK Sole Trader Income Tax & Class 4 NI against Limited Company Corporation Tax, salary, and dividends.",
+    region: "uk",
+    badge: "UK Only",
+    category: "Comparison",
+  },
 ];
 
 // Update these hrefs with your approved affiliate tracking links
