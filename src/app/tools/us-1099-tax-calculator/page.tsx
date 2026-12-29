@@ -1,0 +1,76 @@
+import type { Metadata } from "next";
+import { ToolLayout } from "@/components/ToolLayout";
+import { Us1099TaxCalculator } from "@/components/calculators/Us1099TaxCalculator";
+
+export const metadata: Metadata = {
+  title: "US 1099 Self-Employment & Quarterly Tax Calculator",
+  description:
+    "Calculate your 15.3% US self-employment tax, federal income tax, 20% QBI deduction, and IRS quarterly estimated tax payments.",
+};
+
+export default function Us1099TaxCalculatorPage() {
+  return (
+    <ToolLayout
+      title="US 1099 Self-Employment & Quarterly Tax Calculator"
+      subtitle="Estimate your IRS self-employment tax, federal income tax, state tax, and quarterly Form 1040-ES payments in seconds."
+      region="us"
+      badge="United States (IRS 1099)"
+      adSlotPrefix="us-1099"
+      guideContent={
+        <>
+          <h2 className="text-xl font-bold text-slate-900">
+            How US 1099 Self-Employment Taxes Are Calculated
+          </h2>
+          <p className="text-sm leading-relaxed text-slate-600">
+            When you work as an independent contractor (1099-NEC), sole proprietor, or
+            single-member LLC, no employer withholds taxes from your paychecks. Instead, you pay
+            both <strong>Self-Employment (SE) tax</strong> and regular{" "}
+            <strong>Federal &amp; State Income Tax</strong>.
+          </p>
+          <ul className="list-disc space-y-2 pl-5 text-sm text-slate-600">
+            <li>
+              <strong>15.3% Self-Employment Tax:</strong> Applies to 92.35% of your net Schedule C
+              profit (12.4% Social Security up to the annual wage base + 2.9% Medicare).
+            </li>
+            <li>
+              <strong>Half of SE Tax Deduction:</strong> You deduct 50% of your SE tax when
+              calculating Adjusted Gross Income (AGI).
+            </li>
+            <li>
+              <strong>20% QBI Deduction:</strong> Many sole proprietors qualify to deduct up to 20%
+              of qualified business income from federal taxable income.
+            </li>
+          </ul>
+          <h3 className="text-base font-bold text-slate-900">
+            When Do You Need to Pay Quarterly Taxes?
+          </h3>
+          <p className="text-sm leading-relaxed text-slate-600">
+            The IRS generally requires quarterly estimated payments if you expect to owe{" "}
+            <strong>$1,000 or more</strong> in federal tax when you file your return. Paying at
+            least 100% of your prior year&apos;s tax liability (110% if AGI exceeded $150,000)
+            usually satisfies the IRS safe harbor rule and avoids underpayment penalties.
+          </p>
+        </>
+      }
+      faqs={[
+        {
+          question: "Why is self-employment tax calculated on 92.35% of net profit?",
+          answer:
+            "The IRS multiplies net profit by 92.35% (100% minus 7.65%) so self-employed workers don't pay SE tax on the employer-equivalent half of FICA.",
+        },
+        {
+          question: "How much should a 1099 freelancer save for taxes?",
+          answer:
+            "Most US freelancers set aside 25% to 30% of every invoice into a dedicated high-yield savings account, or up to 35% in high-tax states like California or New York.",
+        },
+        {
+          question: "Does this calculator include S-Corp savings?",
+          answer:
+            "This tool models a Sole Proprietorship / Single-Member LLC filing Schedule C. If your net profit consistently exceeds $80,000–$100,000, consult a CPA about an S-Corp election.",
+        },
+      ]}
+    >
+      <Us1099TaxCalculator />
+    </ToolLayout>
+  );
+}
