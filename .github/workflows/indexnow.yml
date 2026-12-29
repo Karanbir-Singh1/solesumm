@@ -1,0 +1,35 @@
+name: Submit URLs to IndexNow
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "Optional space-separated URLs (new, modified, or deleted) to submit instead of full sitemap"
+        required: false
+        type: string
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Wait for Vercel deployment to go live
+        if: github.event_name == 'push'
+        run: sleep 75
+
+      - name: Submit URLs to IndexNow
+        run: |
+          if [ -n "${{ inputs.urls }}" ]; then
+            node scripts/submit-indexnow.mjs ${{ inputs.urls }}
+          else
+            node scripts/submit-indexnow.mjs
+          fi
