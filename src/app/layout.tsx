@@ -61,6 +61,9 @@ export const metadata: Metadata = {
     description: SITE_CONFIG.description,
     images: ["/solesum-logo.jpg"],
   },
+  other: {
+    "p:domain_verify": "f062e9f001efd79c5de9821ded7a9863",
+  },
 };
 
 const organizationSchema = {
