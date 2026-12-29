@@ -5,7 +5,8 @@ import { FreelanceRateCalculator } from "@/components/calculators/FreelanceRateC
 export const metadata: Metadata = {
   title: "Freelance Hourly & Day Rate Calculator (US $ & UK £)",
   description:
-    "Calculate your minimum freelance hourly rate and day rate in USD or GBP after taxes, business expenses, and unpaid time off.",
+    "Estimate your minimum freelance hourly rate and day rate in USD or GBP after taxes, business expenses, and unpaid time off.",
+  alternates: { canonical: "/tools/freelance-rate-calculator" },
 };
 
 export default function FreelanceRateCalculatorPage() {
@@ -16,6 +17,7 @@ export default function FreelanceRateCalculatorPage() {
       region="both"
       badge="US & UK Pricing Tool"
       adSlotPrefix="rate-calc"
+      canonicalPath="/tools/freelance-rate-calculator"
       guideContent={
         <>
           <h2 className="text-xl font-bold text-slate-900">

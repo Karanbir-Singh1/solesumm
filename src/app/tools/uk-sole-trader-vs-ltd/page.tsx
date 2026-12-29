@@ -3,9 +3,10 @@ import { ToolLayout } from "@/components/ToolLayout";
 import { UkSoleTraderVsLtdCalculator } from "@/components/calculators/UkSoleTraderVsLtdCalculator";
 
 export const metadata: Metadata = {
-  title: "UK Sole Trader vs. Limited Company Calculator",
+  title: "UK Sole Trader vs. Limited Company Calculator (2025/26 & 2026/27)",
   description:
-    "Compare UK Sole Trader Income Tax & Class 4 NI against Limited Company Corporation Tax, director salary, and dividend tax to see which keeps more money.",
+    "Compare 2025/26 & 2026/27 UK Sole Trader Income Tax & Class 4 NI against Limited Company Corporation Tax, director salary, and dividend tax.",
+  alternates: { canonical: "/tools/uk-sole-trader-vs-ltd" },
 };
 
 export default function UkSoleTraderVsLtdPage() {
@@ -16,6 +17,7 @@ export default function UkSoleTraderVsLtdPage() {
       region="uk"
       badge="United Kingdom (Sole Trader vs Ltd)"
       adSlotPrefix="uk-st-vs-ltd"
+      canonicalPath="/tools/uk-sole-trader-vs-ltd"
       guideContent={
         <>
           <h2 className="text-xl font-bold text-slate-900">

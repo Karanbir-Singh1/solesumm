@@ -1,3 +1,5 @@
+import { SITE_CONFIG } from "@/lib/site";
+
 interface AdSlotProps {
   slotId: string;
   format?: "horizontal" | "rectangle" | "in-article";
@@ -5,12 +7,19 @@ interface AdSlotProps {
 }
 
 /**
- * CLS-safe ad container ready for Google AdSense or Journey by Mediavine.
- * Once approved, replace the placeholder box with your <ins className="adsbygoogle" ... />
- * snippet and load the AdSense script in src/app/layout.tsx.
+ * Reusable CLS-safe advertisement container.
+ * Intentionally disabled (returns null) until Google AdSense is formally approved
+ * and a valid publisher ID + ad slot IDs are configured in SITE_CONFIG.
+ *
+ * Pre-application compliance: No visible ad placeholders, no unapproved scripts,
+ * and no fabricated publisher credentials are rendered.
  */
 export function AdSlot({ slotId, format = "horizontal", className = "" }: AdSlotProps) {
-  const heightClass =
+  if (!SITE_CONFIG.adsEnabled || !SITE_CONFIG.adsensePublisherId) {
+    return null;
+  }
+
+  const minHeightClass =
     format === "horizontal"
       ? "min-h-[90px]"
       : format === "rectangle"
@@ -21,18 +30,7 @@ export function AdSlot({ slotId, format = "horizontal", className = "" }: AdSlot
     <aside
       aria-label="Advertisement"
       data-ad-slot={slotId}
-      className={`print:hidden ${className}`}
-    >
-      <div
-        className={`flex w-full flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-100/80 px-4 py-3 text-center ${heightClass}`}
-      >
-        <span className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
-          Advertisement
-        </span>
-        <span className="mt-1 text-xs text-slate-400">
-          AdSense / Mediavine Slot ({slotId})
-        </span>
-      </div>
-    </aside>
+      className={`print:hidden ${minHeightClass} ${className}`}
+    />
   );
 }

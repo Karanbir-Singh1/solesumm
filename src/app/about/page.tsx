@@ -4,6 +4,7 @@ export const metadata: Metadata = {
   title: "About SoleSum",
   description:
     "Learn about SoleSum's mission to build free, transparent tax, pricing, and invoicing tools for US 1099 freelancers and UK sole traders.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

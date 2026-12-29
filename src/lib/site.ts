@@ -16,19 +16,26 @@ export interface AffiliateOffer {
   tagline: string;
   description: string;
   cta: string;
-  href: string;
+  /** Standard product homepage used when no approved affiliate link is configured. */
+  directUrl: string;
+  /** Paste your approved PartnerStack / Impact / Direct affiliate tracking URL here once approved. */
+  trackingUrl: string;
+  network: "partnerstack" | "impact" | "direct";
   region: Region;
   badge: string;
 }
 
 export const SITE_CONFIG = {
   name: "SoleSum",
-  tagline: "Smart Tax, Rate & Money Tools for US & UK Freelancers",
+  tagline: "Tax, Rate & Money Calculators for US & UK Freelancers",
   description:
-    "Free tax calculators, freelance rate estimators, invoice generator, and practical money guides built for US 1099 contractors and UK sole traders.",
-  url: "https://solesum.com",
+    "Free, privacy-first tax estimators, freelance rate calculators, invoice generator, and verified guides built for US 1099 contractors and UK sole traders.",
+  url: "https://www.solesum.com",
   email: "hello@solesum.com",
-  // Replace with your Google AdSense publisher ID once approved (e.g. "ca-pub-XXXXXXXXXXXXXXXX")
+  editorialTeam: "SoleSum Editorial Team",
+  lastReviewed: "2026-12-29",
+  // Advertising stays disabled until Google AdSense is formally approved.
+  adsEnabled: false,
   adsensePublisherId: "",
 };
 
@@ -38,7 +45,7 @@ export const TOOLS: ToolMeta[] = [
     title: "Freelance Hourly & Day Rate Calculator",
     shortTitle: "Freelance Rate Calculator",
     description:
-      "Calculate your ideal hourly, daily, and project rate in USD ($) or GBP (£) after expenses, unpaid time off, and taxes.",
+      "Estimate your minimum hourly, daily, and project rate in USD ($) or GBP (£) after expenses, unpaid time off, and taxes.",
     region: "both",
     badge: "US & UK",
     category: "Pricing",
@@ -48,7 +55,7 @@ export const TOOLS: ToolMeta[] = [
     title: "US 1099 Self-Employment & Quarterly Tax Calculator",
     shortTitle: "US 1099 Tax Calculator",
     description:
-      "Estimate your 15.3% self-employment tax, federal income tax, QBI deduction, and exact IRS quarterly estimated payments.",
+      "Estimate 2025 & 2026 IRS self-employment tax, federal income tax, QBI deduction, state tax, and Form 1040-ES quarterly payments.",
     region: "us",
     badge: "US Only",
     category: "Tax",
@@ -58,7 +65,7 @@ export const TOOLS: ToolMeta[] = [
     title: "UK Self-Assessment & National Insurance Calculator",
     shortTitle: "UK Self-Assessment Calculator",
     description:
-      "Calculate UK Income Tax, Class 4 National Insurance, Personal Allowance taper, and HMRC Payments on Account for sole traders.",
+      "Estimate 2025/26 & 2026/27 UK Income Tax, Class 4 National Insurance, Personal Allowance taper, Student Loans, and Payments on Account.",
     region: "uk",
     badge: "UK Only",
     category: "Tax",
@@ -68,7 +75,7 @@ export const TOOLS: ToolMeta[] = [
     title: "Employee vs. Freelancer Take-Home Pay Calculator",
     shortTitle: "Employee vs. Freelancer",
     description:
-      "Compare a full-time salary (with PTO, pension/401k match & benefits) against a freelance or contract rate side by side.",
+      "Compare a full-time W-2 or PAYE salary (with PTO, pension/401k match & benefits) against a freelance or contract rate.",
     region: "both",
     badge: "US & UK",
     category: "Comparison",
@@ -78,7 +85,7 @@ export const TOOLS: ToolMeta[] = [
     title: "Free Freelance Invoice Generator (US & UK)",
     shortTitle: "Invoice Generator",
     description:
-      "Create clean, client-ready invoices with USD/GBP currency, US Sales Tax or UK VAT support, and instant PDF print/download.",
+      "Create clean, client-ready invoices in USD or GBP with US Sales Tax or UK VAT support and instant browser PDF print.",
     region: "both",
     badge: "US & UK",
     category: "Billing",
@@ -88,7 +95,7 @@ export const TOOLS: ToolMeta[] = [
     title: "UK VAT Calculator (Add & Remove 20% VAT)",
     shortTitle: "UK VAT Calculator",
     description:
-      "Add 20% standard or 5% reduced UK VAT to quotes, or reverse-calculate VAT from gross UK client invoices.",
+      "Add 20% standard or 5% reduced UK VAT to quotes, or reverse-calculate net amounts from gross UK client invoices.",
     region: "uk",
     badge: "UK Only",
     category: "Tax",
@@ -108,47 +115,56 @@ export const TOOLS: ToolMeta[] = [
     title: "UK Sole Trader vs. Limited Company Calculator",
     shortTitle: "UK Sole Trader vs. Ltd",
     description:
-      "Compare UK Sole Trader Income Tax & Class 4 NI against Limited Company Corporation Tax, salary, and dividends.",
+      "Compare 2025/26 & 2026/27 UK Sole Trader Income Tax & Class 4 NI against Limited Company Corporation Tax, salary, and dividends.",
     region: "uk",
     badge: "UK Only",
     category: "Comparison",
   },
 ];
 
-// Update these hrefs with your approved affiliate tracking links
+/**
+ * Centralized affiliate & recommended tools configuration.
+ * Keep trackingUrl empty until formally approved by PartnerStack, Impact, or the vendor.
+ */
 export const AFFILIATE_OFFERS: AffiliateOffer[] = [
   {
     id: "quickbooks-us",
     name: "QuickBooks Solopreneur",
-    tagline: "Auto-track 1099 expenses & quarterly IRS taxes",
+    tagline: "Bookkeeping & Schedule C expense tracking for US 1099 contractors",
     description:
-      "Connect your bank, separate business from personal spend, and estimate Schedule C deductions automatically.",
-    cta: "Try QuickBooks",
-    href: "https://quickbooks.intuit.com/",
+      "Separate business and personal transactions, log mileage, and organize quarterly IRS tax estimates.",
+    cta: "Visit QuickBooks",
+    directUrl: "https://quickbooks.intuit.com/",
+    trackingUrl: "",
+    network: "impact",
     region: "us",
-    badge: "Top US Pick",
+    badge: "US Accounting",
   },
   {
     id: "freeagent-uk",
-    name: "FreeAgent / Xero UK",
-    tagline: "MTD-ready accounting built for UK sole traders",
+    name: "FreeAgent",
+    tagline: "MTD-compatible accounting designed for UK sole traders",
     description:
-      "Track invoices, capture receipts, and calculate your HMRC Self-Assessment bill in real time.",
-    cta: "Explore UK Accounting",
-    href: "https://www.freeagent.com/",
+      "Track UK invoices, capture expenses, and monitor real-time Self-Assessment and VAT timelines.",
+    cta: "Visit FreeAgent",
+    directUrl: "https://www.freeagent.com/",
+    trackingUrl: "",
+    network: "direct",
     region: "uk",
-    badge: "Top UK Pick",
+    badge: "UK Accounting",
   },
   {
     id: "wise-business",
-    name: "Wise Business Account",
-    tagline: "Get paid in USD, GBP & EUR with zero hidden FX markups",
+    name: "Wise Business",
+    tagline: "Multi-currency USD, GBP & EUR receiving accounts for freelancers",
     description:
-      "Receive international client payments like a local with US routing and UK sort code details in one account.",
-    cta: "Open Wise Business",
-    href: "https://wise.com/business/",
+      "Receive international client payments with local US routing and UK sort code details and transparent FX fees.",
+    cta: "Visit Wise Business",
+    directUrl: "https://wise.com/business/",
+    trackingUrl: "",
+    network: "direct",
     region: "both",
-    badge: "Best for US & UK Clients",
+    badge: "US & UK Banking",
   },
 ];
 
@@ -169,4 +185,9 @@ export function formatCurrencyExact(amount: number, currency: "USD" | "GBP"): st
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(safe);
+}
+
+export function canonicalUrl(path: string): string {
+  if (!path || path === "/") return SITE_CONFIG.url;
+  return `${SITE_CONFIG.url}${path.startsWith("/") ? path : `/${path}`}`;
 }

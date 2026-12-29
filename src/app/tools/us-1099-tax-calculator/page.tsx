@@ -5,9 +5,10 @@ import { Us1099TaxCalculator } from "@/components/calculators/Us1099TaxCalculato
 import { US_STATE_TAX_PROFILES } from "@/lib/seo-pages";
 
 export const metadata: Metadata = {
-  title: "US 1099 Self-Employment & Quarterly Tax Calculator",
+  title: "US 1099 Self-Employment & Quarterly Tax Calculator (2025 & 2026)",
   description:
-    "Calculate your 15.3% US self-employment tax, federal income tax, 20% QBI deduction, and IRS quarterly estimated tax payments.",
+    "Estimate 2025 & 2026 US 15.3% self-employment tax, federal income tax, 20% QBI deduction, state tax, and IRS quarterly Form 1040-ES payments.",
+  alternates: { canonical: "/tools/us-1099-tax-calculator" },
 };
 
 export default function Us1099TaxCalculatorPage() {
@@ -18,6 +19,7 @@ export default function Us1099TaxCalculatorPage() {
       region="us"
       badge="United States (IRS 1099)"
       adSlotPrefix="us-1099"
+      canonicalPath="/tools/us-1099-tax-calculator"
       guideContent={
         <>
           <h2 className="text-xl font-bold text-slate-900">

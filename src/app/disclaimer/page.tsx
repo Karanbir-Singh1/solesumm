@@ -4,6 +4,7 @@ export const metadata: Metadata = {
   title: "Financial & Tax Disclaimer",
   description:
     "Important disclaimer regarding tax estimates, calculators, and educational content on SoleSum.",
+  alternates: { canonical: "/disclaimer" },
 };
 
 export default function DisclaimerPage() {

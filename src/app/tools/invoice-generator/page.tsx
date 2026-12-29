@@ -5,7 +5,8 @@ import { InvoiceGenerator } from "@/components/calculators/InvoiceGenerator";
 export const metadata: Metadata = {
   title: "Free Freelance Invoice Generator (US $ & UK £ PDF)",
   description:
-    "Create professional US or UK freelance invoices with USD/GBP currency, Sales Tax or UK VAT, and instant Print / Save as PDF.",
+    "Create professional US or UK freelance invoices locally in your browser with USD/GBP currency, Sales Tax or UK VAT, and Print / Save as PDF.",
+  alternates: { canonical: "/tools/invoice-generator" },
 };
 
 export default function InvoiceGeneratorPage() {
@@ -16,6 +17,7 @@ export default function InvoiceGeneratorPage() {
       region="both"
       badge="US & UK Billing Tool"
       adSlotPrefix="invoice-gen"
+      canonicalPath="/tools/invoice-generator"
       guideContent={
         <>
           <h2 className="text-xl font-bold text-slate-900">

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Hourly to Salary & Day Rate Converter (US $ & UK £)",
   description:
     "Convert an hourly rate to annual salary or salary to hourly, daily, weekly, and monthly pay in USD ($) or GBP (£).",
+  alternates: { canonical: "/tools/hourly-to-salary-calculator" },
 };
 
 export default function HourlyToSalaryPage() {
@@ -16,6 +17,7 @@ export default function HourlyToSalaryPage() {
       region="both"
       badge="US & UK Pay Converter"
       adSlotPrefix="hourly-salary"
+      canonicalPath="/tools/hourly-to-salary-calculator"
       guideContent={
         <>
           <h2 className="text-xl font-bold text-slate-900">

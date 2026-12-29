@@ -1,42 +1,66 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "SoleSum Privacy Policy explaining how browser-side calculations, analytics, and advertising cookies work.",
+    "SoleSum Privacy Policy explaining browser-side calculator privacy, server logs, future advertising consent, and user rights.",
+  alternates: { canonical: "/privacy-policy" },
 };
 
 export default function PrivacyPolicyPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <article className="space-y-5 rounded-2xl border border-slate-200 bg-white p-8 shadow-xs">
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
-          Privacy Policy
-        </h1>
-        <p className="text-xs text-slate-500">Last updated: December 2026</p>
+        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">Privacy Policy</h1>
+        <p className="text-xs text-slate-500">Last updated: {SITE_CONFIG.lastReviewed}</p>
+
         <p className="text-sm leading-relaxed text-slate-600">
-          At {SITE_CONFIG.name}, we respect your privacy. All financial calculators and our
-          invoice generator run locally inside your web browser—we do not collect, transmit, or
-          store the income, expense, or client details you enter into our tools.
+          At <strong>{SITE_CONFIG.name}</strong> ({SITE_CONFIG.url}), we are committed to
+          protecting your privacy. All financial calculators and our freelance invoice generator
+          run locally inside your web browser—we do not collect, transmit, or store the income,
+          expense, tax, or client invoice details you type into our tools.
         </p>
-        <h2 className="text-lg font-bold text-slate-900">Advertising &amp; Cookies</h2>
+
+        <h2 className="text-lg font-bold text-slate-900">1. Information We Do Not Collect</h2>
         <p className="text-sm leading-relaxed text-slate-600">
-          We may use third-party advertising networks (such as Google AdSense or Mediavine) to
-          serve ads when you visit our website. These partners may use cookies or web beacons to
-          serve ads based on your prior visits to this or other websites. You can opt out of
-          personalized advertising via your browser settings or Google Ads Settings.
+          We do not require user accounts, logins, or payment details to use {SITE_CONFIG.name}.
+          Your calculator inputs and generated invoices never leave your device and are never
+          shared with advertisers or analytics providers.
         </p>
-        <h2 className="text-lg font-bold text-slate-900">Affiliate Links</h2>
+
+        <h2 className="text-lg font-bold text-slate-900">2. Hosting &amp; Basic Technical Logs</h2>
         <p className="text-sm leading-relaxed text-slate-600">
-          Some pages include affiliate links to third-party software or financial services. If you
-          click an affiliate link, the destination site may place a referral cookie to track
-          commissions.
+          Our website is hosted on Vercel. Standard web server logs (such as IP address, browser
+          user-agent, and requested URL) may be processed temporarily by our hosting provider for
+          security, abuse prevention, and site reliability.
         </p>
-        <h2 className="text-lg font-bold text-slate-900">Contact</h2>
+
+        <h2 className="text-lg font-bold text-slate-900">3. Future Advertising &amp; Cookies</h2>
         <p className="text-sm leading-relaxed text-slate-600">
-          For privacy questions or data requests under GDPR/UK GDPR or CCPA, contact us at{" "}
-          <strong>{SITE_CONFIG.email}</strong>.
+          We plan to support this free platform through Google AdSense and relevant affiliate
+          partnerships. Once advertising is enabled, third-party vendors (including Google) may use
+          cookies to serve ads. Visitors in the UK and European Economic Area (EEA) will be
+          presented with a Google-certified Consent Management Platform (CMP) before non-essential
+          advertising cookies are placed. See our{" "}
+          <Link href="/cookie-policy" className="font-semibold text-emerald-700 hover:underline">
+            Cookie Policy
+          </Link>{" "}
+          for details.
+        </p>
+
+        <h2 className="text-lg font-bold text-slate-900">4. Contact &amp; Privacy Requests</h2>
+        <p className="text-sm leading-relaxed text-slate-600">
+          If you contact us by email, we use your email address solely to reply to your inquiry. To
+          submit a privacy question or data request, email{" "}
+          <a
+            href={`mailto:${SITE_CONFIG.email}`}
+            className="font-semibold text-emerald-700 hover:underline"
+          >
+            {SITE_CONFIG.email}
+          </a>
+          .
         </p>
       </article>
     </div>

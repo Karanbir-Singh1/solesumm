@@ -18,8 +18,9 @@ export async function generateMetadata({
   const profile = getUkIncomeProfile(income);
   if (!profile) return { title: "UK Self-Assessment Tax Breakdown" };
   return {
-    title: `${profile.label} UK Sole Trader Tax & Take-Home Pay Calculator`,
-    description: `See exact UK Income Tax, Class 4 National Insurance, HMRC Payments on Account, and net take-home pay on ${profile.label} sole trader profit.`,
+    title: `${profile.label} UK Sole Trader Tax & Take-Home Pay Estimator`,
+    description: `Estimate UK Income Tax, Class 4 National Insurance, HMRC Payments on Account, and net take-home pay on ${profile.label} sole trader profit.`,
+    alternates: { canonical: `/tools/uk-self-assessment-calculator/${profile.slug}` },
   };
 }
 
@@ -39,6 +40,7 @@ export default async function UkIncomeBreakdownPage({
       region="uk"
       badge={`UK ${profile.label} Profit Breakdown`}
       adSlotPrefix={`uk-sa-${profile.slug}`}
+      canonicalPath={`/tools/uk-self-assessment-calculator/${profile.slug}`}
       guideContent={
         <>
           <h2 className="text-xl font-bold text-slate-900">

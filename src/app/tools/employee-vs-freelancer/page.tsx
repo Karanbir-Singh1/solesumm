@@ -5,7 +5,8 @@ import { EmployeeVsFreelancerCalculator } from "@/components/calculators/Employe
 export const metadata: Metadata = {
   title: "Employee vs. Freelancer Take-Home Pay Calculator (US & UK)",
   description:
-    "Compare a full-time W-2 or PAYE salary with benefits against a freelance or contract hourly rate to find your true break-even rate.",
+    "Compare a full-time W-2 or PAYE salary with benefits against a freelance or contract hourly rate to estimate your true break-even rate.",
+  alternates: { canonical: "/tools/employee-vs-freelancer" },
 };
 
 export default function EmployeeVsFreelancerPage() {
@@ -16,6 +17,7 @@ export default function EmployeeVsFreelancerPage() {
       region="both"
       badge="US & UK Career Comparison"
       adSlotPrefix="emp-vs-free"
+      canonicalPath="/tools/employee-vs-freelancer"
       guideContent={
         <>
           <h2 className="text-xl font-bold text-slate-900">

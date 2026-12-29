@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Contact SoleSum",
   description:
     "Get in touch with the SoleSum team for calculator feedback, tax threshold updates, or partnership inquiries.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

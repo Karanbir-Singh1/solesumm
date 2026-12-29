@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "UK VAT Calculator (Add or Remove 20% VAT Instantly)",
   description:
     "Free UK VAT calculator for freelancers and sole traders. Add or reverse-calculate 20% standard, 5% reduced, or custom VAT on UK invoices.",
+  alternates: { canonical: "/tools/uk-vat-calculator" },
 };
 
 export default function UkVatCalculatorPage() {
@@ -16,6 +17,7 @@ export default function UkVatCalculatorPage() {
       region="uk"
       badge="United Kingdom (HMRC VAT)"
       adSlotPrefix="uk-vat"
+      canonicalPath="/tools/uk-vat-calculator"
       guideContent={
         <>
           <h2 className="text-xl font-bold text-slate-900">

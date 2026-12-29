@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ToolLayout } from "@/components/ToolLayout";
 import { Us1099TaxCalculator } from "@/components/calculators/Us1099TaxCalculator";
 import { US_STATE_TAX_PROFILES, getUsStateProfile } from "@/lib/seo-pages";
+import type { UsStateCode } from "@/lib/tax-engine";
 
 export function generateStaticParams() {
   return US_STATE_TAX_PROFILES.map((s) => ({ state: s.slug }));
@@ -19,7 +20,8 @@ export async function generateMetadata({
   if (!profile) return { title: "US 1099 Tax Calculator" };
   return {
     title: `${profile.name} 1099 Tax Calculator (${profile.abbr} Self-Employment & Quarterly Tax)`,
-    description: `Estimate your ${profile.name} (${profile.abbr}) 1099 self-employment tax, federal income tax, ${profile.estStateRate}% state tax, and IRS quarterly payments.`,
+    description: `Estimate your ${profile.name} (${profile.abbr}) 2025 & 2026 1099 self-employment tax, federal income tax, state tax, and IRS quarterly payments.`,
+    alternates: { canonical: `/tools/us-1099-tax-calculator/${profile.slug}` },
   };
 }
 
@@ -39,6 +41,7 @@ export default async function UsState1099TaxPage({
       region="us"
       badge={`${profile.name} (${profile.abbr}) 1099 Tax`}
       adSlotPrefix={`us-1099-${profile.slug}`}
+      canonicalPath={`/tools/us-1099-tax-calculator/${profile.slug}`}
       guideContent={
         <>
           <h2 className="text-xl font-bold text-slate-900">
@@ -82,6 +85,7 @@ export default async function UsState1099TaxPage({
       ]}
     >
       <Us1099TaxCalculator
+        initialStateCode={profile.abbr as UsStateCode}
         initialStateTaxRate={profile.estStateRate}
         stateLabel={profile.name}
       />

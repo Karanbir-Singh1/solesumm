@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "US & UK Freelancer Tax & Money Guides",
   description:
     "Plain-English guides covering US 1099 quarterly taxes, UK Self-Assessment, Sole Trader vs Limited Company, deductions, and freelance pricing.",
+  alternates: { canonical: "/guides" },
 };
 
 export default function GuidesIndexPage() {

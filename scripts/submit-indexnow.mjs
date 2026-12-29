@@ -9,7 +9,7 @@
  *   node scripts/submit-indexnow.mjs https://solesum.com/tools/uk-vat-calculator https://solesum.com/deleted-page
  */
 
-const HOST = "solesum.com";
+const HOST = "www.solesum.com";
 const CANONICAL_ORIGIN = `https://${HOST}`;
 const SITEMAP_URL = `${CANONICAL_ORIGIN}/sitemap.xml`;
 const INDEXNOW_KEY = "1c6f24c29e9041998d234ecda124cc4f";

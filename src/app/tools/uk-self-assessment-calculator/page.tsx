@@ -5,9 +5,10 @@ import { UkSelfAssessmentCalculator } from "@/components/calculators/UkSelfAsses
 import { UK_INCOME_PROFILES } from "@/lib/seo-pages";
 
 export const metadata: Metadata = {
-  title: "UK Self-Assessment & Class 4 National Insurance Calculator",
+  title: "UK Self-Assessment & Class 4 National Insurance Calculator (2025/26 & 2026/27)",
   description:
-    "Calculate UK sole trader Income Tax, Class 4 National Insurance, Personal Allowance taper, and HMRC Payments on Account.",
+    "Estimate 2025/26 & 2026/27 UK sole trader Income Tax, Class 4 National Insurance, Personal Allowance taper, Student Loans, and HMRC Payments on Account.",
+  alternates: { canonical: "/tools/uk-self-assessment-calculator" },
 };
 
 export default function UkSelfAssessmentCalculatorPage() {
@@ -18,6 +19,7 @@ export default function UkSelfAssessmentCalculatorPage() {
       region="uk"
       badge="United Kingdom (HMRC)"
       adSlotPrefix="uk-sa"
+      canonicalPath="/tools/uk-self-assessment-calculator"
       guideContent={
         <>
           <h2 className="text-xl font-bold text-slate-900">

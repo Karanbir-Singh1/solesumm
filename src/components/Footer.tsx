@@ -10,21 +10,21 @@ export function Footer() {
           <div className="space-y-3">
             <Link href="/" className="flex items-center gap-2 font-bold text-white">
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white">
-                <Calculator className="h-4 w-4" />
+                <Calculator className="h-4 w-4" aria-hidden="true" />
               </span>
               <span className="text-lg">
                 Sole<span className="text-emerald-400">Sum</span>
               </span>
             </Link>
             <p className="text-sm leading-relaxed text-slate-400">
-              Practical tax calculators, rate estimators, and plain-English money guides
-              for US 1099 freelancers and UK sole traders.
+              Privacy-first tax estimators, freelance rate calculators, and plain-English guides
+              for US 1099 contractors and UK sole traders.
             </p>
           </div>
 
           <div>
             <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-white">
-              Free Tools
+              Free Calculators
             </h3>
             <ul className="space-y-2 text-sm">
               {TOOLS.map((tool) => (
@@ -77,12 +77,25 @@ export function Footer() {
                   How to Set Freelance Rates
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/guides/uk-making-tax-digital-mtd-guide"
+                  className="text-slate-400 transition hover:text-emerald-400"
+                >
+                  UK Making Tax Digital (MTD)
+                </Link>
+              </li>
+              <li>
+                <Link href="/guides" className="font-semibold text-emerald-400 hover:underline">
+                  View all 10 guides →
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div>
             <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-white">
-              Company &amp; Legal
+              Company &amp; Policies
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
@@ -92,7 +105,15 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/contact" className="text-slate-400 transition hover:text-emerald-400">
-                  Contact
+                  Contact Us
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/editorial-policy"
+                  className="text-slate-400 transition hover:text-emerald-400"
+                >
+                  Editorial &amp; Correction Policy
                 </Link>
               </li>
               <li>
@@ -101,6 +122,30 @@ export function Footer() {
                   className="text-slate-400 transition hover:text-emerald-400"
                 >
                   Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/cookie-policy"
+                  className="text-slate-400 transition hover:text-emerald-400"
+                >
+                  Cookie Policy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/terms-of-use"
+                  className="text-slate-400 transition hover:text-emerald-400"
+                >
+                  Terms of Use
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/affiliate-disclosure"
+                  className="text-slate-400 transition hover:text-emerald-400"
+                >
+                  Affiliate Disclosure
                 </Link>
               </li>
               <li>
@@ -115,10 +160,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex sm:items-center sm:justify-between">
+        <div className="mt-10 border-t border-slate-800 pt-6 text-xs text-slate-400 sm:flex sm:items-center sm:justify-between">
           <p>© 2026 SoleSum. All rights reserved.</p>
           <p className="mt-2 sm:mt-0">
-            Estimates are for educational planning only and do not constitute formal tax or legal advice.
+            Estimates are for educational planning only and do not constitute formal tax or legal
+            advice.
           </p>
         </div>
       </div>
