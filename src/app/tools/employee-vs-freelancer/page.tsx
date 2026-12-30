@@ -3,16 +3,16 @@ import { ToolLayout } from "@/components/ToolLayout";
 import { EmployeeVsFreelancerCalculator } from "@/components/calculators/EmployeeVsFreelancerCalculator";
 
 export const metadata: Metadata = {
-  title: "Employee vs. Freelancer Take-Home Pay Calculator (US & UK)",
+  title: "1099 vs. W-2 & Employee vs. Freelancer Calculator (US $ & UK PAYE vs. Contractor)",
   description:
-    "Compare a full-time W-2 or PAYE salary with benefits against a freelance or contract hourly rate to estimate your true break-even rate.",
+    "Compare a full-time W-2 or UK PAYE salary (with PTO, 401k/pension & benefits) against a 1099 freelance or contractor rate to find your true break-even rate.",
   alternates: { canonical: "/tools/employee-vs-freelancer" },
 };
 
 export default function EmployeeVsFreelancerPage() {
   return (
     <ToolLayout
-      title="Employee vs. Freelancer Take-Home Pay Calculator"
+      title="1099 vs. W-2 & Employee vs. Freelancer Calculator"
       subtitle="See whether a full-time salary with paid leave and benefits beats a freelance or contract rate—and calculate your exact break-even hourly rate."
       region="both"
       badge="US & UK Career Comparison"

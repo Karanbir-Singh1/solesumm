@@ -129,7 +129,11 @@ export function Us1099TaxCalculator({
               <option value="FL">Florida (0% State Income Tax)</option>
               <option value="WA">Washington (0% State Income Tax)</option>
               <option value="IL">Illinois (4.95% Flat Rate)</option>
-              <option value="custom">Other State (Custom Flat Rate)</option>
+              <option value="custom">
+                {stateLabel && initialStateCode === "custom"
+                  ? `${stateLabel} (Estimated Flat Rate)`
+                  : "Other State (Custom Flat Rate)"}
+              </option>
             </select>
           </label>
         </div>
@@ -143,7 +147,7 @@ export function Us1099TaxCalculator({
               type="range"
               min={0}
               max={13}
-              step={0.5}
+              step={0.05}
               value={customStateRate}
               onChange={(e) => setCustomStateRate(Number(e.target.value))}
               className="mt-2 w-full accent-emerald-600"

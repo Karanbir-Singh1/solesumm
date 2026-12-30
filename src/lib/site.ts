@@ -120,6 +120,16 @@ export const TOOLS: ToolMeta[] = [
     badge: "UK Only",
     category: "Comparison",
   },
+  {
+    slug: "uk-dividend-tax-calculator",
+    title: "UK Dividend Tax & Director Salary Calculator",
+    shortTitle: "UK Dividend Tax",
+    description:
+      "Calculate 2025/26 & 2026/27 UK dividend tax across Basic, Higher, and Additional bands alongside director salary and Personal Allowance taper.",
+    region: "uk",
+    badge: "UK Only",
+    category: "Tax",
+  },
 ];
 
 /**

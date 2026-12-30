@@ -18,8 +18,8 @@ export async function generateMetadata({
   const profile = getUkIncomeProfile(income);
   if (!profile) return { title: "UK Self-Assessment Tax Breakdown" };
   return {
-    title: `${profile.label} UK Sole Trader Tax & Take-Home Pay Estimator`,
-    description: `Estimate UK Income Tax, Class 4 National Insurance, HMRC Payments on Account, and net take-home pay on ${profile.label} sole trader profit.`,
+    title: `Self-Employed Tax on ${profile.label} (UK 2026/27 Sole Trader Take-Home Pay)`,
+    description: `How much tax do you pay on ${profile.label} self-employed profit in the UK? Calculate 2025/26 & 2026/27 Income Tax, Class 4 National Insurance, Payments on Account, and net take-home pay.`,
     alternates: { canonical: `/tools/uk-self-assessment-calculator/${profile.slug}` },
   };
 }
@@ -35,7 +35,7 @@ export default async function UkIncomeBreakdownPage({
 
   return (
     <ToolLayout
-      title={`${profile.label} UK Sole Trader Tax & Take-Home Pay`}
+      title={`Self-Employed Tax on ${profile.label} (UK Sole Trader Breakdown)`}
       subtitle={`${profile.bracketNote}. Adjust expenses, pension contributions, or student loan plan below to customize your HMRC estimate.`}
       region="uk"
       badge={`UK ${profile.label} Profit Breakdown`}

@@ -5,16 +5,16 @@ import { UkSelfAssessmentCalculator } from "@/components/calculators/UkSelfAsses
 import { UK_INCOME_PROFILES } from "@/lib/seo-pages";
 
 export const metadata: Metadata = {
-  title: "UK Self-Assessment & Class 4 National Insurance Calculator (2025/26 & 2026/27)",
+  title: "UK Self-Employed Tax Calculator (2025/26 & 2026/27) – Sole Trader Income Tax & NI",
   description:
-    "Estimate 2025/26 & 2026/27 UK sole trader Income Tax, Class 4 National Insurance, Personal Allowance taper, Student Loans, and HMRC Payments on Account.",
+    "Free UK self-employed & sole trader tax calculator for 2025/26 & 2026/27. Calculate HMRC Self-Assessment Income Tax, Class 4 National Insurance, Personal Allowance taper, Student Loans, and Payments on Account.",
   alternates: { canonical: "/tools/uk-self-assessment-calculator" },
 };
 
 export default function UkSelfAssessmentCalculatorPage() {
   return (
     <ToolLayout
-      title="UK Self-Assessment & National Insurance Calculator"
+      title="UK Self-Employed & Sole Trader Tax Calculator"
       subtitle="Estimate your HMRC Income Tax, Class 4 National Insurance, Student Loan repayments, and January/July Payments on Account."
       region="uk"
       badge="United Kingdom (HMRC)"
@@ -78,6 +78,11 @@ export default function UkSelfAssessmentCalculatorPage() {
           question: "When is the UK Self-Assessment deadline?",
           answer:
             "Online Self-Assessment tax returns and payments are due by 31 January following the end of the tax year (which runs 6 April to 5 April).",
+        },
+        {
+          question: "How much tax should I put aside if I'm self-employed in the UK?",
+          answer:
+            "As a rule of thumb, set aside 20%–25% of net profit if you earn under £50,270, and 30%–35%+ once you cross into the 40% Higher Rate band—plus extra in year one to cover HMRC Payments on Account.",
         },
         {
           question: "Are Scottish Income Tax bands different?",

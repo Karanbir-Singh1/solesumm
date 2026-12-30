@@ -3,16 +3,16 @@ import { ToolLayout } from "@/components/ToolLayout";
 import { InvoiceGenerator } from "@/components/calculators/InvoiceGenerator";
 
 export const metadata: Metadata = {
-  title: "Free Freelance Invoice Generator (US $ & UK £ PDF)",
+  title: "Free Freelance Invoice Generator (No Sign-Up, US 1099 & UK VAT PDF)",
   description:
-    "Create professional US or UK freelance invoices locally in your browser with USD/GBP currency, Sales Tax or UK VAT, and Print / Save as PDF.",
+    "Free invoice generator with no sign-up and no watermark. Create US 1099 contractor or HMRC-compliant UK VAT invoices in USD ($) or GBP (£) and save as PDF instantly.",
   alternates: { canonical: "/tools/invoice-generator" },
 };
 
 export default function InvoiceGeneratorPage() {
   return (
     <ToolLayout
-      title="Free Freelance Invoice Generator"
+      title="Free Freelance Invoice Generator (No Sign-Up PDF)"
       subtitle="Build a clean, client-ready invoice in USD ($) or GBP (£) with automatic totals, Sales Tax / UK VAT support, and one-click PDF export."
       region="both"
       badge="US & UK Billing Tool"

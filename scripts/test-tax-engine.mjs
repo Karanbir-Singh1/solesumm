@@ -11,6 +11,7 @@ import {
   calculateUkSelfAssessment,
   calculateUkSoleTraderVsLtd,
   calculateUkCorporationTax,
+  calculateUkDividendTax,
 } from "../src/lib/tax-engine.ts";
 
 let passed = 0;
@@ -156,6 +157,33 @@ test("UK Sole Trader vs Ltd reflects 2026/27 +2% dividend tax increase vs 2025/2
     y26.ltdPersonalTax > y25.ltdPersonalTax,
     "2026/27 dividend tax must be higher than 2025/26"
   );
+});
+
+test("UK 2026/27 Dividend Tax on £12,570 salary + £37,700 dividends (exact Basic Rate)", () => {
+  const res = calculateUkDividendTax({
+    salary: 12570,
+    dividends: 37700,
+    taxYear: "2026/27",
+  });
+  assert.equal(res.salaryIncomeTax, 0);
+  assert.equal(res.employeeNi, 0);
+  assert.equal(res.dividendAllowanceUsed, 500);
+  assert.equal(res.basicRateDividends, 37200);
+  assert.equal(res.higherRateDividends, 0);
+  // 37200 * 0.1075 = 3999
+  assert.ok(Math.abs(res.dividendTax - 3999) < 0.01);
+});
+
+test("UK 2026/27 Dividend Tax applies higher rate above £50,270", () => {
+  const res = calculateUkDividendTax({
+    salary: 12570,
+    dividends: 50000,
+    taxYear: "2026/27",
+  });
+  assert.equal(res.basicRateDividends, 37200);
+  assert.equal(res.higherRateDividends, 12300);
+  // 37200 * 0.1075 (3999) + 12300 * 0.3575 (4397.25) = 8396.25
+  assert.ok(Math.abs(res.dividendTax - 8396.25) < 0.01);
 });
 
 console.log(`\nAll ${passed} verification tests passed.`);

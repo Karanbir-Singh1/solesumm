@@ -6,6 +6,13 @@ import { Us1099TaxCalculator } from "@/components/calculators/Us1099TaxCalculato
 import { US_STATE_TAX_PROFILES, getUsStateProfile } from "@/lib/seo-pages";
 import type { UsStateCode } from "@/lib/tax-engine";
 
+/** States with a dedicated bracket model in the tax engine; all others use the flat-rate model. */
+const MODELED_STATE_CODES: readonly UsStateCode[] = ["CA", "TX", "NY", "FL", "IL", "WA"];
+
+function toEngineStateCode(abbr: string): UsStateCode {
+  return (MODELED_STATE_CODES as readonly string[]).includes(abbr) ? (abbr as UsStateCode) : "custom";
+}
+
 export function generateStaticParams() {
   return US_STATE_TAX_PROFILES.map((s) => ({ state: s.slug }));
 }
@@ -85,7 +92,7 @@ export default async function UsState1099TaxPage({
       ]}
     >
       <Us1099TaxCalculator
-        initialStateCode={profile.abbr as UsStateCode}
+        initialStateCode={toEngineStateCode(profile.abbr)}
         initialStateTaxRate={profile.estStateRate}
         stateLabel={profile.name}
       />

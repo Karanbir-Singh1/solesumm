@@ -555,3 +555,108 @@ export function calculateUkSoleTraderVsLtd(
     ltdAdvantage: ltdTakeHome - st.takeHomePay,
   };
 }
+
+// ============================================================================
+// 4. UK DIVIDEND TAX & SALARY/DIVIDEND ENGINE (2025/26 & 2026/27)
+// ============================================================================
+
+export interface UkDividendTaxInput {
+  salary: number;
+  dividends: number;
+  taxYear: UkTaxYear;
+}
+
+export interface UkDividendTaxResult {
+  totalIncome: number;
+  personalAllowance: number;
+  dividendAllowanceUsed: number;
+  salaryIncomeTax: number;
+  employeeNi: number;
+  basicRateDividends: number;
+  higherRateDividends: number;
+  additionalRateDividends: number;
+  basicRateDividendTax: number;
+  higherRateDividendTax: number;
+  additionalRateDividendTax: number;
+  dividendTax: number;
+  totalTax: number;
+  takeHomePay: number;
+  effectiveDividendTaxRate: number;
+  effectiveTotalTaxRate: number;
+  rates: { basic: number; higher: number; additional: number };
+}
+
+export function calculateUkDividendTax(input: UkDividendTaxInput): UkDividendTaxResult {
+  const salary = clampNonNegative(input.salary);
+  const dividends = clampNonNegative(input.dividends);
+  const totalIncome = salary + dividends;
+
+  // Personal Allowance £12,570 — tapers by £1 for every £2 over £100,000
+  const paReduction =
+    totalIncome > 100000 ? Math.min(12570, (totalIncome - 100000) / 2) : 0;
+  const personalAllowance = Math.max(0, 12570 - paReduction);
+
+  // Salary Income Tax (uses Personal Allowance first)
+  const taxableSalary = Math.max(0, salary - personalAllowance);
+  const higherBandWidth = Math.max(0, 125140 - personalAllowance - 37700);
+  const salaryIncomeTax =
+    Math.min(taxableSalary, 37700) * 0.2 +
+    Math.min(Math.max(0, taxableSalary - 37700), higherBandWidth) * 0.4 +
+    Math.max(0, taxableSalary - (37700 + higherBandWidth)) * 0.45;
+
+  // Employee Class 1 NI on salary (8% £12,570–£50,270, 2% over £50,270)
+  const employeeNi =
+    Math.max(0, Math.min(salary, 50270) - 12570) * 0.08 +
+    Math.max(0, salary - 50270) * 0.02;
+
+  // Dividends stacked on top of salary (£500 tax-free Dividend Allowance)
+  const unusedPa = Math.max(0, personalAllowance - salary);
+  const dividendsAbovePa = Math.max(0, dividends - unusedPa);
+  const dividendAllowanceUsed = Math.min(dividendsAbovePa, 500);
+  const taxableDividends = Math.max(0, dividendsAbovePa - dividendAllowanceUsed);
+
+  const rates = UK_DIVIDEND_RATES[input.taxYear];
+  const incomeBeforeTaxableDivs = Math.max(salary, personalAllowance) + dividendAllowanceUsed;
+  const basicCeiling = personalAllowance + 37700;
+  const higherCeiling = 125140;
+
+  const basicRoom = Math.max(0, basicCeiling - incomeBeforeTaxableDivs);
+  const higherRoom = Math.max(0, higherCeiling - Math.max(incomeBeforeTaxableDivs, basicCeiling));
+
+  const basicRateDividends = Math.min(taxableDividends, basicRoom);
+  const higherRateDividends = Math.min(Math.max(0, taxableDividends - basicRateDividends), higherRoom);
+  const additionalRateDividends = Math.max(
+    0,
+    taxableDividends - basicRateDividends - higherRateDividends
+  );
+
+  const basicRateDividendTax = basicRateDividends * rates.basic;
+  const higherRateDividendTax = higherRateDividends * rates.higher;
+  const additionalRateDividendTax = additionalRateDividends * rates.additional;
+  const dividendTax = basicRateDividendTax + higherRateDividendTax + additionalRateDividendTax;
+
+  const totalTax = salaryIncomeTax + employeeNi + dividendTax;
+  const takeHomePay = Math.max(0, totalIncome - totalTax);
+  const effectiveDividendTaxRate = dividends > 0 ? (dividendTax / dividends) * 100 : 0;
+  const effectiveTotalTaxRate = totalIncome > 0 ? (totalTax / totalIncome) * 100 : 0;
+
+  return {
+    totalIncome,
+    personalAllowance,
+    dividendAllowanceUsed,
+    salaryIncomeTax,
+    employeeNi,
+    basicRateDividends,
+    higherRateDividends,
+    additionalRateDividends,
+    basicRateDividendTax,
+    higherRateDividendTax,
+    additionalRateDividendTax,
+    dividendTax,
+    totalTax,
+    takeHomePay,
+    effectiveDividendTaxRate,
+    effectiveTotalTaxRate,
+    rates,
+  };
+}
