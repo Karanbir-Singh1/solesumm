@@ -18,6 +18,20 @@ export default function UkSoleTraderVsLtdPage() {
       badge="United Kingdom (Sole Trader vs Ltd)"
       adSlotPrefix="uk-st-vs-ltd"
       canonicalPath="/tools/uk-sole-trader-vs-ltd"
+      sources={[
+        {
+          label: "GOV.UK Corporation Tax Rates & Marginal Relief",
+          url: "https://www.gov.uk/corporation-tax-rates",
+        },
+        {
+          label: "GOV.UK Tax on Dividends (2025/26 & 2026/27)",
+          url: "https://www.gov.uk/tax-on-dividends",
+        },
+        {
+          label: "GOV.UK Self-Employed National Insurance (Class 4)",
+          url: "https://www.gov.uk/self-employed-national-insurance-rates",
+        },
+      ]}
       guideContent={
         <>
           <h2 className="text-xl font-bold text-slate-900">

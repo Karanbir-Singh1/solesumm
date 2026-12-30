@@ -5,23 +5,28 @@ import { formatCurrency } from "@/lib/site";
 import {
   calculateUkSelfAssessment,
   type UkStudentLoanPlan,
+  type UkTaxRegion,
   type UkTaxYear,
 } from "@/lib/tax-engine";
 
 interface UkSelfAssessmentCalculatorProps {
   initialTurnover?: number;
   initialExpenses?: number;
+  initialPension?: number;
 }
 
 export function UkSelfAssessmentCalculator({
   initialTurnover = 65000,
   initialExpenses = 7500,
+  initialPension = 0,
 }: UkSelfAssessmentCalculatorProps = {}) {
   const [taxYear, setTaxYear] = useState<UkTaxYear>("2026/27");
+  const [taxRegion, setTaxRegion] = useState<UkTaxRegion>("rUK");
   const [grossTurnover, setGrossTurnover] = useState(initialTurnover);
   const [allowableExpenses, setAllowableExpenses] = useState(initialExpenses);
-  const [pensionContribution, setPensionContribution] = useState(3000);
+  const [pensionContribution, setPensionContribution] = useState(initialPension);
   const [studentLoanPlan, setStudentLoanPlan] = useState<UkStudentLoanPlan>("none");
+  const [poaExempt80Percent, setPoaExempt80Percent] = useState(false);
 
   const result = calculateUkSelfAssessment({
     grossTurnover,
@@ -29,6 +34,8 @@ export function UkSelfAssessmentCalculator({
     pensionContribution,
     studentLoanPlan,
     taxYear,
+    taxRegion,
+    poaExempt80Percent,
   });
 
   return (
@@ -117,17 +124,60 @@ export function UkSelfAssessmentCalculator({
               <option value="postgrad">Postgraduate Loan (6%)</option>
             </select>
           </label>
+          <label className="block sm:col-span-2">
+            <span className="text-xs font-semibold text-slate-700">UK Tax Jurisdiction</span>
+            <div className="mt-1.5 grid grid-cols-2 gap-2">
+              {(
+                [
+                  { id: "rUK", label: "England, Wales & NI" },
+                  { id: "scotland", label: "Scotland (Scottish Bands)" },
+                ] as const
+              ).map((r) => (
+                <button
+                  key={r.id}
+                  type="button"
+                  onClick={() => setTaxRegion(r.id)}
+                  className={`rounded-lg border px-3 py-2 text-xs font-semibold transition ${
+                    taxRegion === r.id
+                      ? "border-emerald-600 bg-emerald-50 text-emerald-900"
+                      : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                  }`}
+                >
+                  {r.label}
+                </button>
+              ))}
+            </div>
+          </label>
         </div>
+
+        <label className="mt-4 flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <input
+            type="checkbox"
+            checked={poaExempt80Percent}
+            onChange={(e) => setPoaExempt80Percent(e.target.checked)}
+            className="h-4 w-4 rounded border-slate-300 accent-emerald-600"
+          />
+          <span className="text-xs text-slate-700">
+            <strong>80%+ of my total tax is collected via PAYE</strong> (HMRC Payments on Account
+            exemption)
+          </span>
+        </label>
 
         <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
             HMRC Payment on Account Estimate
           </h3>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-            When your Income Tax + Class 4 NI exceeds £1,000, HMRC collects two advance Payments
-            on Account toward the following tax year (Student Loan repayments are excluded from
-            POA):
-          </p>
+          {result.poaExemptReason ? (
+            <p className="mt-1.5 rounded-lg border border-emerald-200 bg-emerald-50 p-2.5 text-xs font-medium text-emerald-900">
+              <strong>Exempt from Payments on Account:</strong> {result.poaExemptReason}
+            </p>
+          ) : (
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+              When your Income Tax + Class 4 NI is £1,000 or more (and less than 80% is paid at
+              source via PAYE), HMRC collects two 50% advance Payments on Account toward next year
+              (Student Loans &amp; Capital Gains Tax are excluded from POA):
+            </p>
+          )}
           <div className="mt-3 grid grid-cols-2 gap-3 text-xs sm:grid-cols-3">
             <div className="rounded-lg bg-white p-3 shadow-2xs">
               <div className="text-slate-500">31 Jan POA (50%)</div>
@@ -165,7 +215,7 @@ export function UkSelfAssessmentCalculator({
           <p className="mt-2 text-sm text-slate-300">
             Effective Rate:{" "}
             <strong className="text-white">{result.effectiveTaxRate.toFixed(1)}%</strong> of net
-            profit (England, Wales &amp; NI rates)
+            profit ({taxRegion === "scotland" ? "Scottish Income Tax bands" : "England, Wales & NI rates"})
           </p>
 
           <div className="mt-6 space-y-2.5 border-t border-slate-800 pt-5 text-sm">
@@ -197,6 +247,14 @@ export function UkSelfAssessmentCalculator({
                 </span>
               </div>
             )}
+            {result.netPensionOutlay > 0 && (
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-slate-400">Net SIPP Cash Outlay (80% of gross)</span>
+                <span className="font-semibold text-slate-200">
+                  {formatCurrency(result.netPensionOutlay, "GBP")}
+                </span>
+              </div>
+            )}
             <div className="flex items-center justify-between border-t border-slate-800 pt-3">
               <span className="text-emerald-400">Estimated Annual Take-Home</span>
               <span className="text-lg font-bold text-emerald-400">
@@ -211,7 +269,7 @@ export function UkSelfAssessmentCalculator({
           <strong className="text-white">
             {formatCurrency(result.monthlySetAside, "GBP")}/month
           </strong>
-          . Scottish residents pay separate Scottish Income Tax bands.
+          . Need to lower POA if profits fall? Apply via HMRC online or Form SA303.
         </p>
       </div>
     </div>

@@ -4,7 +4,7 @@ import { TOOLS } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-slate-200 bg-slate-900 text-slate-300 print:hidden">
+    <footer className="mt-auto border-t border-slate-800 bg-[#0B132B] text-slate-300 print:hidden">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-3">
@@ -83,6 +83,22 @@ export function Footer() {
                   className="text-slate-400 transition hover:text-emerald-400"
                 >
                   UK Making Tax Digital (MTD)
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/tools/us-1099-tax-calculator#state-directory"
+                  className="text-slate-400 transition hover:text-emerald-400"
+                >
+                  US 50-State 1099 Directory
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/tools/uk-self-assessment-calculator#uk-income-directory"
+                  className="text-slate-400 transition hover:text-emerald-400"
+                >
+                  UK Profit Level Directory
                 </Link>
               </li>
               <li>

@@ -183,6 +183,14 @@ export function Us1099TaxCalculator({
           </span>
         </label>
 
+        {result.qbiPhaseoutWarning && (
+          <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
+            <strong>QBI Phase-Out Notice:</strong> Your taxable income exceeds the {taxYear} IRS
+            Section 199A threshold. Specified service businesses (SSTBs like consulting, law,
+            health, or financial services) may see a reduced or $0 QBI deduction—consult a CPA.
+          </p>
+        )}
+
         <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
             Estimated IRS Quarterly Payments (Form 1040-ES)

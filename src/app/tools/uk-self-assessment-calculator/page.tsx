@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ToolLayout } from "@/components/ToolLayout";
+import { UkIncomeDirectory } from "@/components/UkIncomeDirectory";
 import { UkSelfAssessmentCalculator } from "@/components/calculators/UkSelfAssessmentCalculator";
 import { UK_INCOME_PROFILES } from "@/lib/seo-pages";
 
@@ -20,6 +20,24 @@ export default function UkSelfAssessmentCalculatorPage() {
       badge="United Kingdom (HMRC)"
       adSlotPrefix="uk-sa"
       canonicalPath="/tools/uk-self-assessment-calculator"
+      sources={[
+        {
+          label: "GOV.UK Income Tax Rates & Personal Allowances",
+          url: "https://www.gov.uk/income-tax-rates",
+        },
+        {
+          label: "GOV.UK Self-Employed National Insurance (Class 4)",
+          url: "https://www.gov.uk/self-employed-national-insurance-rates",
+        },
+        {
+          label: "GOV.UK Payments on Account Rules & Exceptions",
+          url: "https://www.gov.uk/understand-self-assessment-bill/payments-on-account",
+        },
+        {
+          label: "gov.scot Scottish Income Tax Rates & Bands (2025/26 & 2026/27)",
+          url: "https://www.gov.scot/policies/taxes/income-tax/",
+        },
+      ]}
       guideContent={
         <>
           <h2 className="text-xl font-bold text-slate-900">
@@ -53,19 +71,9 @@ export default function UkSelfAssessmentCalculatorPage() {
             the following year. Planning for this ahead of time prevents a cash-flow shock.
           </p>
           <h3 className="text-base font-bold text-slate-900">
-            Popular UK Sole Trader Profit Breakdowns
+            UK Sole Trader Profit Level Directory (£20k–£150k)
           </h3>
-          <div className="flex flex-wrap gap-2">
-            {UK_INCOME_PROFILES.map((p) => (
-              <Link
-                key={p.slug}
-                href={`/tools/uk-self-assessment-calculator/${p.slug}`}
-                className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-emerald-300 hover:text-emerald-700"
-              >
-                {p.label} Profit Tax
-              </Link>
-            ))}
-          </div>
+          <UkIncomeDirectory profiles={UK_INCOME_PROFILES} />
         </>
       }
       faqs={[
@@ -87,7 +95,7 @@ export default function UkSelfAssessmentCalculatorPage() {
         {
           question: "Are Scottish Income Tax bands different?",
           answer:
-            "Yes—Scotland uses separate Income Tax bands and rates. This calculator models England, Wales, and Northern Ireland rates.",
+            "Yes—Scotland uses six Income Tax bands (19% Starter, 20% Basic, 21% Intermediate, 42% Higher, 45% Advanced, and 48% Top). Select 'Scotland (Scottish Bands)' in the calculator above to model official 2025/26 or 2026/27 Scottish rates.",
         },
       ]}
     >

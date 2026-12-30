@@ -19,6 +19,16 @@ export default function UkDividendTaxCalculatorPage() {
       badge="United Kingdom (2025/26 & 2026/27)"
       adSlotPrefix="uk-div"
       canonicalPath="/tools/uk-dividend-tax-calculator"
+      sources={[
+        {
+          label: "GOV.UK Tax on Dividends (Rates & £500 Allowance)",
+          url: "https://www.gov.uk/tax-on-dividends",
+        },
+        {
+          label: "GOV.UK Income Tax Rates & Personal Allowances",
+          url: "https://www.gov.uk/income-tax-rates",
+        },
+      ]}
       guideContent={
         <>
           <h2 className="text-xl font-bold text-slate-900">

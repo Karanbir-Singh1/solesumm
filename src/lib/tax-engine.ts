@@ -14,6 +14,7 @@ export type UsFilingStatus = "single" | "married" | "hoh";
 export type UsStateCode = "custom" | "CA" | "TX" | "NY" | "FL" | "IL" | "WA";
 
 export type UkTaxYear = "2025/26" | "2026/27";
+export type UkTaxRegion = "rUK" | "scotland";
 export type UkStudentLoanPlan = "none" | "plan1" | "plan2" | "plan4" | "plan5" | "postgrad";
 
 interface TaxBracket {
@@ -208,6 +209,7 @@ export interface Us1099TaxResult {
   agi: number;
   standardDeduction: number;
   qbiDeduction: number;
+  qbiPhaseoutWarning: boolean;
   federalTaxableIncome: number;
   federalIncomeTax: number;
   stateIncomeTax: number;
@@ -241,6 +243,15 @@ export function calculateUs1099Tax(input: Us1099TaxInput): Us1099TaxResult {
 
   // Section 199A QBI deduction: up to 20% of lesser of QBI (netProfit - halfSeDeduction) or taxable income
   const qualifiedBusinessIncome = Math.max(0, netProfit - halfSeDeduction);
+  const qbiThreshold =
+    input.taxYear === "2026"
+      ? input.filingStatus === "married"
+        ? 403550
+        : 201775
+      : input.filingStatus === "married"
+        ? 394600
+        : 197300;
+  const qbiPhaseoutWarning = input.includeQbi && preQbiTaxable > qbiThreshold;
   const qbiDeduction = input.includeQbi
     ? Math.min(qualifiedBusinessIncome * 0.2, preQbiTaxable * 0.2)
     : 0;
@@ -263,7 +274,7 @@ export function calculateUs1099Tax(input: Us1099TaxInput): Us1099TaxResult {
     stateIncomeTax = Math.max(0, agi - ilExemption) * 0.0495;
     stateMethodNote = "Illinois flat 4.95% rate after personal exemption.";
   } else if (input.stateCode === "CA") {
-    const caStd = input.filingStatus === "married" ? 11080 : 5540;
+    const caStd = input.filingStatus === "single" ? 5540 : 11080;
     const caTaxable = Math.max(0, agi - caStd);
     const brackets =
       input.filingStatus === "married"
@@ -272,7 +283,8 @@ export function calculateUs1099Tax(input: Us1099TaxInput): Us1099TaxResult {
     stateIncomeTax = applyProgressiveBrackets(caTaxable, brackets);
     stateMethodNote = `California FTB ${input.taxYear} progressive brackets (1%–13.3%) after standard deduction (no state QBI conformity).`;
   } else if (input.stateCode === "NY") {
-    const nyStd = input.filingStatus === "married" ? 16050 : 8000;
+    const nyStd =
+      input.filingStatus === "married" ? 16050 : input.filingStatus === "hoh" ? 11200 : 8000;
     const nyTaxable = Math.max(0, agi - nyStd);
     const brackets =
       input.filingStatus === "married"
@@ -307,6 +319,7 @@ export function calculateUs1099Tax(input: Us1099TaxInput): Us1099TaxResult {
     agi,
     standardDeduction,
     qbiDeduction,
+    qbiPhaseoutWarning,
     federalTaxableIncome,
     federalIncomeTax,
     stateIncomeTax,
@@ -351,6 +364,8 @@ export interface UkSelfAssessmentInput {
   pensionContribution: number;
   studentLoanPlan: UkStudentLoanPlan;
   taxYear: UkTaxYear;
+  taxRegion?: UkTaxRegion;
+  poaExempt80Percent?: boolean;
 }
 
 export interface UkSelfAssessmentResult {
@@ -367,9 +382,12 @@ export interface UkSelfAssessmentResult {
   totalBill: number;
   paymentOnAccountEach: number;
   firstYearJanTotal: number;
+  poaExemptReason: string | null;
+  netPensionOutlay: number;
   takeHomePay: number;
   monthlySetAside: number;
   effectiveTaxRate: number;
+  taxRegion: UkTaxRegion;
 }
 
 export function calculateUkSelfAssessment(
@@ -378,6 +396,7 @@ export function calculateUkSelfAssessment(
   const gross = clampNonNegative(input.grossTurnover);
   const expenses = clampNonNegative(input.allowableExpenses);
   const pension = clampNonNegative(input.pensionContribution);
+  const taxRegion: UkTaxRegion = input.taxRegion ?? "rUK";
 
   const netProfit = Math.max(0, gross - expenses);
   const adjustedNetIncome = Math.max(0, netProfit - pension);
@@ -387,18 +406,55 @@ export function calculateUkSelfAssessment(
     adjustedNetIncome > 100000 ? Math.min(12570, (adjustedNetIncome - 100000) / 2) : 0;
   const personalAllowance = Math.max(0, 12570 - paReduction);
 
-  // Basic rate band is £37,700 (extended by gross personal pension contributions)
   const taxableIncome = Math.max(0, netProfit - personalAllowance);
-  const basicBandWidth = 37700 + pension;
-  const higherBandCeiling = 125140 - personalAllowance + pension;
 
-  const basicRateTax = Math.min(taxableIncome, basicBandWidth) * 0.2;
-  const higherRateTax =
-    Math.max(0, Math.min(taxableIncome, higherBandCeiling) - basicBandWidth) * 0.4;
-  const additionalRateTax = Math.max(0, taxableIncome - higherBandCeiling) * 0.45;
+  let basicRateTax = 0;
+  let higherRateTax = 0;
+  let additionalRateTax = 0;
+
+  if (taxRegion === "scotland") {
+    // Official Scottish Income Tax bands (gov.scot 2025/26 & 2026/27)
+    // Band widths above Personal Allowance (£12,570); pension extends lower/higher thresholds
+    const starterWidth = input.taxYear === "2026/27" ? 3967 : 2827; // £12,571–£16,537 (26/27) / £15,397 (25/26)
+    const scotBasicWidth = input.taxYear === "2026/27" ? 12989 : 12094; // up to £29,526 (26/27) / £27,491 (25/26)
+    const intermediateWidth = (input.taxYear === "2026/27" ? 14136 : 16171) + pension; // up to £43,662 + pension
+    const lowerTotal = starterWidth + scotBasicWidth + intermediateWidth;
+    const higherCeiling = Math.max(lowerTotal, 75000 - personalAllowance + pension);
+    const advancedCeiling = Math.max(higherCeiling, 125140 - personalAllowance + pension);
+
+    const starterSlice = Math.min(taxableIncome, starterWidth);
+    const basicSlice = Math.min(Math.max(0, taxableIncome - starterWidth), scotBasicWidth);
+    const intermediateSlice = Math.min(
+      Math.max(0, taxableIncome - starterWidth - scotBasicWidth),
+      intermediateWidth
+    );
+    const higherSlice = Math.min(
+      Math.max(0, taxableIncome - lowerTotal),
+      higherCeiling - lowerTotal
+    );
+    const advancedSlice = Math.min(
+      Math.max(0, taxableIncome - higherCeiling),
+      advancedCeiling - higherCeiling
+    );
+    const topSlice = Math.max(0, taxableIncome - advancedCeiling);
+
+    basicRateTax = starterSlice * 0.19 + basicSlice * 0.2 + intermediateSlice * 0.21;
+    higherRateTax = higherSlice * 0.42;
+    additionalRateTax = advancedSlice * 0.45 + topSlice * 0.48;
+  } else {
+    // England, Wales & Northern Ireland: Basic 20% (£37,700 + pension), Higher 40% (to £125,140), Additional 45%
+    const basicBandWidth = 37700 + pension;
+    const higherBandCeiling = Math.max(basicBandWidth, 125140 - personalAllowance + pension);
+
+    basicRateTax = Math.min(taxableIncome, basicBandWidth) * 0.2;
+    higherRateTax =
+      Math.max(0, Math.min(taxableIncome, higherBandCeiling) - basicBandWidth) * 0.4;
+    additionalRateTax = Math.max(0, taxableIncome - higherBandCeiling) * 0.45;
+  }
+
   const incomeTax = basicRateTax + higherRateTax + additionalRateTax;
 
-  // Class 4 NI: 6% between £12,570 and £50,270, 2% above £50,270 (based on trading profit)
+  // Class 4 NI: 6% between £12,570 and £50,270, 2% above £50,270 (UK-wide on trading profit)
   const class4Main = Math.max(0, Math.min(netProfit, 50270) - 12570) * 0.06;
   const class4Upper = Math.max(0, netProfit - 50270) * 0.02;
   const class4Ni = class4Main + class4Upper;
@@ -409,12 +465,23 @@ export function calculateUkSelfAssessment(
     sl.rate > 0 ? Math.max(0, netProfit - sl.threshold) * sl.rate : 0;
 
   const totalBill = incomeTax + class4Ni + studentLoan;
-  // Payments on Account apply when Income Tax + Class 4 NI > £1,000 (Student Loan excluded from POA)
+
+  // HMRC Payments on Account rules: exempt if (1) Income Tax + Class 4 NI < £1,000, OR (2) >80% of tax collected at source (PAYE)
   const poaBase = incomeTax + class4Ni;
-  const paymentOnAccountEach = poaBase > 1000 ? poaBase * 0.5 : 0;
+  let poaExemptReason: string | null = null;
+  if (poaBase < 1000) {
+    poaExemptReason = "Your Income Tax + Class 4 NI bill is under £1,000 (HMRC exemption).";
+  } else if (input.poaExempt80Percent) {
+    poaExemptReason =
+      "More than 80% of your total tax is collected at source (e.g., via PAYE) — HMRC exemption applies.";
+  }
+
+  const paymentOnAccountEach = poaExemptReason ? 0 : poaBase * 0.5;
   const firstYearJanTotal = totalBill + paymentOnAccountEach;
 
-  const takeHomePay = Math.max(0, netProfit - pension - totalBill);
+  // Under UK relief-at-source (SIPP), you pay 80% of gross contribution out of pocket; HMRC tops up 20%
+  const netPensionOutlay = pension * 0.8;
+  const takeHomePay = Math.max(0, netProfit - netPensionOutlay - totalBill);
   const monthlySetAside = totalBill / 12;
   const effectiveTaxRate = netProfit > 0 ? (totalBill / netProfit) * 100 : 0;
 
@@ -432,9 +499,12 @@ export function calculateUkSelfAssessment(
     totalBill,
     paymentOnAccountEach,
     firstYearJanTotal,
+    poaExemptReason,
+    netPensionOutlay,
     takeHomePay,
     monthlySetAside,
     effectiveTaxRate,
+    taxRegion,
   };
 }
 

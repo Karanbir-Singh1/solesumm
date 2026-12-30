@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight, ShieldCheck } from "lucide-react";
+import { ChevronRight, ExternalLink, ShieldCheck } from "lucide-react";
 import { AdSlot } from "@/components/AdSlot";
 import { AffiliateCard } from "@/components/AffiliateCard";
 import { JsonLd } from "@/components/JsonLd";
@@ -10,6 +10,11 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface OfficialSource {
+  label: string;
+  url: string;
+}
+
 interface ToolLayoutProps {
   title: string;
   subtitle: string;
@@ -17,6 +22,8 @@ interface ToolLayoutProps {
   badge: string;
   adSlotPrefix: string;
   canonicalPath?: string;
+  parentBreadcrumb?: { name: string; href: string };
+  sources?: OfficialSource[];
   children: React.ReactNode;
   guideContent: React.ReactNode;
   faqs: FaqItem[];
@@ -29,11 +36,29 @@ export function ToolLayout({
   badge,
   adSlotPrefix,
   canonicalPath,
+  parentBreadcrumb,
+  sources,
   children,
   guideContent,
   faqs,
 }: ToolLayoutProps) {
   const pageUrl = canonicalPath ? canonicalUrl(canonicalPath) : SITE_CONFIG.url;
+
+  const breadcrumbItems = parentBreadcrumb
+    ? [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: parentBreadcrumb.name,
+          item: canonicalUrl(parentBreadcrumb.href),
+        },
+        { "@type": "ListItem", position: 3, name: title, item: pageUrl },
+      ]
+    : [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+        { "@type": "ListItem", position: 2, name: title, item: pageUrl },
+      ];
 
   const schemas: Array<Record<string, unknown>> = [
     {
@@ -59,10 +84,7 @@ export function ToolLayout({
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
-        { "@type": "ListItem", position: 2, name: title, item: pageUrl },
-      ],
+      itemListElement: breadcrumbItems,
     },
   ];
 
@@ -87,13 +109,21 @@ export function ToolLayout({
 
       <nav
         aria-label="Breadcrumb"
-        className="mb-4 flex items-center gap-1.5 text-xs font-medium text-slate-500 print:hidden"
+        className="mb-4 flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-500 print:hidden"
       >
         <Link href="/" className="hover:text-emerald-700">
           Home
         </Link>
-        <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-        <span className="text-slate-700">{title}</span>
+        {parentBreadcrumb && (
+          <>
+            <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <Link href={parentBreadcrumb.href} className="hover:text-emerald-700">
+              {parentBreadcrumb.name}
+            </Link>
+          </>
+        )}
+        <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <span className="text-slate-800">{title}</span>
       </nav>
 
       <header className="mb-6 print:hidden">
@@ -134,13 +164,35 @@ export function ToolLayout({
       <AdSlot slotId={`${adSlotPrefix}-mid`} format="in-article" className="mb-8" />
 
       <div className="grid gap-8 lg:grid-cols-3 print:hidden">
-        <article className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-2 sm:p-8">
+        <article className="space-y-5 rounded-2xl border border-stone-200/90 bg-white p-6 shadow-xs lg:col-span-2 sm:p-8">
           {guideContent}
+          {sources && sources.length > 0 && (
+            <div className="mt-6 border-t border-stone-200 pt-5">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Official Tax Authorities &amp; Primary Sources
+              </h3>
+              <ul className="mt-2.5 space-y-1.5 text-xs">
+                {sources.map((src) => (
+                  <li key={src.url}>
+                    <a
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-medium text-emerald-700 hover:underline"
+                    >
+                      {src.label}
+                      <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </article>
 
         <aside className="space-y-6">
           <AdSlot slotId={`${adSlotPrefix}-sidebar`} format="rectangle" />
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <div className="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-xs">
             <h2 className="text-sm font-bold uppercase tracking-wider text-slate-900">
               Frequently Asked Questions
             </h2>

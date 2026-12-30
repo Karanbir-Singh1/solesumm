@@ -186,4 +186,58 @@ test("UK 2026/27 Dividend Tax applies higher rate above £50,270", () => {
   assert.ok(Math.abs(res.dividendTax - 8396.25) < 0.01);
 });
 
+test("UK 2026/27 Scottish Income Tax bands apply 19%/20%/21%/42% correctly at £50,000", () => {
+  const scot = calculateUkSelfAssessment({
+    grossTurnover: 50000,
+    allowableExpenses: 0,
+    pensionContribution: 0,
+    studentLoanPlan: "none",
+    taxYear: "2026/27",
+    taxRegion: "scotland",
+  });
+  // Starter: 3967 * 0.19 = 753.73
+  // Basic: 12989 * 0.20 = 2597.80
+  // Intermediate: 14136 * 0.21 = 2968.56
+  // Higher: (37430 - 31092) = 6338 * 0.42 = 2661.96
+  // Total Scottish Income Tax = 8982.05
+  assert.ok(Math.abs(scot.incomeTax - 8982.05) < 0.05);
+  // Class 4 NI is identical UK-wide: 2245.80
+  assert.ok(Math.abs(scot.class4Ni - 2245.8) < 0.01);
+});
+
+test("UK Payments on Account exceptions (<£1,000 and >80% PAYE) work accurately", () => {
+  const lowProfit = calculateUkSelfAssessment({
+    grossTurnover: 15000,
+    allowableExpenses: 0,
+    pensionContribution: 0,
+    studentLoanPlan: "none",
+    taxYear: "2026/27",
+  });
+  assert.equal(lowProfit.paymentOnAccountEach, 0);
+  assert.ok(lowProfit.poaExemptReason?.includes("£1,000"));
+
+  const payeExempt = calculateUkSelfAssessment({
+    grossTurnover: 50000,
+    allowableExpenses: 0,
+    pensionContribution: 0,
+    studentLoanPlan: "none",
+    taxYear: "2026/27",
+    poaExempt80Percent: true,
+  });
+  assert.equal(payeExempt.paymentOnAccountEach, 0);
+  assert.ok(payeExempt.poaExemptReason?.includes("80%"));
+});
+
+test("UK Personal Pension relief-at-source deducts 80% net cash outlay from take-home", () => {
+  const res = calculateUkSelfAssessment({
+    grossTurnover: 50000,
+    allowableExpenses: 0,
+    pensionContribution: 5000,
+    studentLoanPlan: "none",
+    taxYear: "2026/27",
+  });
+  assert.equal(res.netPensionOutlay, 4000);
+  assert.ok(Math.abs(res.takeHomePay - (50000 - 4000 - res.totalBill)) < 0.01);
+});
+
 console.log(`\nAll ${passed} verification tests passed.`);
