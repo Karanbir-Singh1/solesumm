@@ -66,41 +66,84 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* Midnight Navy Fintech Hero with Live Calculator Preview */}
-      <section className="border-b border-slate-800 bg-[#0B132B] text-white">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
+      {/* Light, Airy Hero with Quick Start Shortcuts & Live Calculator Preview */}
+      <section className="border-b border-stone-200/80 bg-gradient-to-b from-white via-[#FAF9F6] to-[#FAF9F6] text-[#0B132B]">
+        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+          <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
                 <Globe2 className="h-3.5 w-3.5" aria-hidden="true" />
                 Verified 2025/2026 US IRS &amp; UK HMRC Tax Engine
               </div>
-              <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-[1.1]">
+              <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0B132B] sm:text-4xl lg:text-[2.75rem] sm:leading-[1.12]">
                 Know your real rates, taxes, and take-home pay in seconds.
               </h1>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-600">
                 Free, privacy-first financial calculators and plain-English playbooks built
                 specifically for US 1099 contractors and UK sole traders.
               </p>
-              <div className="mt-7 flex flex-wrap gap-3">
+
+              {/* Quick Start Shortcuts for First-Time Visitors */}
+              <div className="mt-6">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Quick Start — Popular Calculators
+                </p>
+                <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
+                  {[
+                    {
+                      href: "/tools/us-1099-tax-calculator",
+                      title: "US 1099 Tax ($)",
+                      desc: "SE tax, state tax & quarterly",
+                    },
+                    {
+                      href: "/tools/uk-self-assessment-calculator",
+                      title: "UK Self-Assessment (£)",
+                      desc: "Income Tax, Class 4 NI & POA",
+                    },
+                    {
+                      href: "/tools/freelance-rate-calculator",
+                      title: "Freelance Rate Calculator",
+                      desc: "Hourly & day rate in USD/GBP",
+                    },
+                    {
+                      href: "/tools/invoice-generator",
+                      title: "Free Invoice Generator",
+                      desc: "Client-ready PDF invoices",
+                    },
+                  ].map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="group flex items-center justify-between gap-3 rounded-xl border border-stone-200/90 bg-white px-3.5 py-2.5 shadow-xs transition hover:border-emerald-400 hover:bg-emerald-50/40"
+                    >
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-bold text-[#0B132B] group-hover:text-emerald-700">
+                          {item.title}
+                        </p>
+                        <p className="truncate text-xs text-slate-500">{item.desc}</p>
+                      </div>
+                      <ArrowRight
+                        className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-emerald-600"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center gap-3">
                 <Link
-                  href="/tools/freelance-rate-calculator"
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-[#0B132B] shadow-sm transition hover:bg-emerald-400"
+                  href="#calculators"
+                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-emerald-700"
                 >
-                  Calculate Your Rate
+                  Browse all 9 calculators
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
-                  href="/tools/us-1099-tax-calculator"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                  href="/guides"
+                  className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-emerald-300 hover:text-emerald-800"
                 >
-                  US 1099 Tax ($)
-                </Link>
-                <Link
-                  href="/tools/uk-self-assessment-calculator"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-                >
-                  UK Self-Employed (£)
+                  Explore US &amp; UK Guides
                 </Link>
               </div>
             </div>
@@ -110,44 +153,44 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-10 grid gap-4 border-t border-white/10 pt-8 sm:grid-cols-3">
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-stone-200/80 pt-5 text-xs text-slate-600">
             {[
               {
                 icon: Calculator,
                 title: "100% Free & Instant",
-                text: "No sign-up walls or email gates—live results as you type.",
+                text: "No sign-up walls or email gates.",
               },
               {
                 icon: Globe2,
                 title: "US ($) & UK (£) Native",
-                text: "All 50 US states + DC, England/Wales/NI, and Scottish Income Tax bands.",
+                text: "All 50 US states + DC & Scotland bands.",
               },
               {
                 icon: ShieldCheck,
                 title: "Private by Default",
-                text: "Calculations run 100% locally in your browser. Zero financial data stored.",
+                text: "Runs locally in your browser.",
               },
             ].map((item) => (
-              <div key={item.title} className="flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-emerald-400">
-                  <item.icon className="h-4 w-4" aria-hidden="true" />
+              <div key={item.title} className="flex items-center gap-2">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
+                  <item.icon className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
-                <div>
-                  <h2 className="text-sm font-bold text-white">{item.title}</h2>
-                  <p className="mt-0.5 text-xs leading-relaxed text-slate-300">{item.text}</p>
-                </div>
+                <span>
+                  <strong className="font-semibold text-[#0B132B]">{item.title}</strong>{" "}
+                  <span className="text-slate-500">— {item.text}</span>
+                </span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:px-6">
         <AdSlot slotId="home-top" format="horizontal" />
 
         {/* Searchable & Filterable Calculator Directory */}
-        <section>
-          <div className="mb-6">
+        <section id="calculators" className="scroll-mt-20">
+          <div className="mb-5">
             <h2 className="text-2xl font-bold tracking-tight text-[#0B132B]">
               Free Freelancer &amp; Contractor Calculators
             </h2>

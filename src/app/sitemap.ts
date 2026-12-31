@@ -11,7 +11,7 @@ const STATIC_ROUTE_DATES: Array<{
   lastModified: string;
   priority: number;
 }> = [
-  { path: "", lastModified: "2026-12-30", priority: 1 },
+  { path: "", lastModified: "2026-12-31", priority: 1 },
   { path: "/guides", lastModified: "2026-12-29", priority: 0.85 },
   { path: "/about", lastModified: "2026-12-31", priority: 0.6 },
   { path: "/contact", lastModified: "2026-12-31", priority: 0.6 },
