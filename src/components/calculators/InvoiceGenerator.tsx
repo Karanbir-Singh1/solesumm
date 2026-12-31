@@ -3,6 +3,9 @@
 import { useState } from "react";
 import { Plus, Printer, Trash2 } from "lucide-react";
 import { formatCurrencyExact } from "@/lib/site";
+import { clampNonNegative, clampRange } from "@/lib/tax-engine";
+
+const MAX_LINE_ITEMS = 50;
 
 interface LineItem {
   id: number;
@@ -30,20 +33,34 @@ export function InvoiceGenerator() {
     { id: 2, description: "Frontend Implementation Sprint", quantity: 15, rate: 95 },
   ]);
 
-  const subtotal = items.reduce((sum, item) => sum + item.quantity * item.rate, 0);
-  const taxAmount = subtotal * (Math.max(0, taxRate) / 100);
+  const subtotal = items.reduce(
+    (sum, item) =>
+      sum + clampNonNegative(item.quantity, 100000) * clampNonNegative(item.rate, 10_000_000),
+    0
+  );
+  const safeTaxRate = clampRange(taxRate, 0, 50);
+  const taxAmount = subtotal * (safeTaxRate / 100);
   const total = subtotal + taxAmount;
 
   function addItem() {
-    setItems((prev) => [
-      ...prev,
-      { id: Date.now(), description: "Consulting Services", quantity: 1, rate: 100 },
-    ]);
+    setItems((prev) => {
+      if (prev.length >= MAX_LINE_ITEMS) return prev;
+      return [
+        ...prev,
+        { id: Date.now() + prev.length, description: "Consulting Services", quantity: 1, rate: 100 },
+      ];
+    });
   }
 
   function updateItem(id: number, field: keyof Omit<LineItem, "id">, value: string | number) {
+    const sanitized =
+      field === "quantity"
+        ? clampNonNegative(Number(value), 100000)
+        : field === "rate"
+          ? clampNonNegative(Number(value), 10_000_000)
+          : String(value).slice(0, 200);
     setItems((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, [field]: value } : item))
+      prev.map((item) => (item.id === id ? { ...item, [field]: sanitized } : item))
     );
   }
 
@@ -231,10 +248,10 @@ export function InvoiceGenerator() {
               <input
                 type="number"
                 min={0}
-                max={30}
+                max={50}
                 step={0.5}
                 value={taxRate}
-                onChange={(e) => setTaxRate(Number(e.target.value) || 0)}
+                onChange={(e) => setTaxRate(clampRange(Number(e.target.value), 0, 50))}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm"
               />
             </label>

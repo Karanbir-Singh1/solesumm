@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { formatCurrency, formatCurrencyExact } from "@/lib/site";
+import { clampNonNegative, clampRange } from "@/lib/tax-engine";
 
 type InputMode = "hourly" | "annual";
 
@@ -13,12 +14,16 @@ export function HourlyToSalaryCalculator() {
   const [hoursPerWeek, setHoursPerWeek] = useState(40);
   const [weeksPerYear, setWeeksPerYear] = useState(52);
 
-  const safeHours = Math.max(1, hoursPerWeek);
-  const safeWeeks = Math.max(1, weeksPerYear);
+  const safeHours = clampRange(hoursPerWeek, 1, 120);
+  const safeWeeks = clampRange(weeksPerYear, 1, 52);
   const totalAnnualHours = safeHours * safeWeeks;
 
-  const hourly = mode === "hourly" ? Math.max(0, hourlyInput) : Math.max(0, annualInput) / totalAnnualHours;
-  const annual = mode === "annual" ? Math.max(0, annualInput) : hourly * totalAnnualHours;
+  const hourly =
+    mode === "hourly"
+      ? clampNonNegative(hourlyInput)
+      : clampNonNegative(annualInput) / totalAnnualHours;
+  const annual =
+    mode === "annual" ? clampNonNegative(annualInput) : hourly * totalAnnualHours;
   const daily = hourly * (safeHours / 5);
   const weekly = hourly * safeHours;
   const biweekly = weekly * 2;

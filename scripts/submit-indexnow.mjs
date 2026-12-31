@@ -4,9 +4,9 @@
  * Submit new, modified, or deleted URLs to the IndexNow API (Bing, Yandex, etc.).
  *
  * Usage:
- *   node scripts/submit-indexnow.mjs                       # Submits all URLs from https://solesum.com/sitemap.xml
+ *   node scripts/submit-indexnow.mjs                       # Submits all URLs from https://www.solesum.com/sitemap.xml
  *   node scripts/submit-indexnow.mjs --dry-run             # Prints payload without sending
- *   node scripts/submit-indexnow.mjs https://solesum.com/tools/uk-vat-calculator https://solesum.com/deleted-page
+ *   INPUT_URLS="https://www.solesum.com/tools/uk-vat-calculator" node scripts/submit-indexnow.mjs
  */
 
 const HOST = "www.solesum.com";
@@ -15,6 +15,26 @@ const SITEMAP_URL = `${CANONICAL_ORIGIN}/sitemap.xml`;
 const INDEXNOW_KEY = "1c6f24c29e9041998d234ecda124cc4f";
 const KEY_LOCATION = `${CANONICAL_ORIGIN}/${INDEXNOW_KEY}.txt`;
 const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
+const REQUEST_TIMEOUT_MS = 15000;
+const MAX_URLS_PER_BATCH = 500;
+
+function normalizeCanonicalUrl(raw) {
+  const trimmed = String(raw || "").trim();
+  if (!trimmed) return null;
+  const candidate = trimmed.startsWith("http://") || trimmed.startsWith("https://")
+    ? trimmed
+    : `${CANONICAL_ORIGIN}${trimmed.startsWith("/") ? "" : "/"}${trimmed}`;
+  let parsed;
+  try {
+    parsed = new URL(candidate);
+  } catch {
+    throw new Error(`Invalid URL rejected: ${trimmed}`);
+  }
+  if (parsed.protocol !== "https:" || parsed.hostname !== HOST) {
+    throw new Error(`URL outside canonical host (${CANONICAL_ORIGIN}) rejected: ${trimmed}`);
+  }
+  return parsed.toString();
+}
 
 function extractSitemapUrls(xml) {
   const urls = [];
@@ -31,12 +51,14 @@ function extractSitemapUrls(xml) {
 
 async function getUrlsToSubmit(cliUrls) {
   if (cliUrls.length > 0) {
-    return [...new Set(cliUrls.map((u) => (u.startsWith("http") ? u : `${CANONICAL_ORIGIN}${u.startsWith("/") ? "" : "/"}${u}`)))];
+    const normalized = cliUrls.map(normalizeCanonicalUrl).filter(Boolean);
+    return [...new Set(normalized)].slice(0, MAX_URLS_PER_BATCH);
   }
 
   console.log(`Fetching sitemap from ${SITEMAP_URL}...`);
   const res = await fetch(SITEMAP_URL, {
     headers: { "User-Agent": "SoleSum-IndexNow-Submitter/1.0" },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
 
   if (!res.ok) {
@@ -48,13 +70,17 @@ async function getUrlsToSubmit(cliUrls) {
   if (urls.length === 0) {
     throw new Error("No canonical URLs found in sitemap.xml");
   }
-  return urls;
+  return urls.slice(0, MAX_URLS_PER_BATCH);
 }
 
 async function main() {
   const args = process.argv.slice(2);
   const dryRun = args.includes("--dry-run");
-  const cliUrls = args.filter((a) => !a.startsWith("--"));
+  const envUrls = (process.env.INPUT_URLS || "")
+    .split(/\s+/)
+    .map((u) => u.trim())
+    .filter(Boolean);
+  const cliUrls = [...args.filter((a) => !a.startsWith("--")), ...envUrls];
 
   const urlList = await getUrlsToSubmit(cliUrls);
   const payload = {
@@ -73,7 +99,9 @@ async function main() {
   }
 
   // Verify key file is reachable before submitting
-  const keyCheck = await fetch(KEY_LOCATION);
+  const keyCheck = await fetch(KEY_LOCATION, {
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  });
   if (!keyCheck.ok) {
     throw new Error(
       `IndexNow key file not reachable at ${KEY_LOCATION} (${keyCheck.status}). Ensure the latest deployment is live first.`
@@ -88,6 +116,7 @@ async function main() {
     method: "POST",
     headers: { "Content-Type": "application/json; charset=utf-8" },
     body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
 
   if (response.status === 200 || response.status === 202) {

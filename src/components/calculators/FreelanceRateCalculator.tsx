@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { formatCurrency } from "@/lib/site";
+import { clampNonNegative, clampRange } from "@/lib/tax-engine";
 
 export function FreelanceRateCalculator() {
   const [currency, setCurrency] = useState<"USD" | "GBP">("USD");
@@ -12,20 +13,22 @@ export function FreelanceRateCalculator() {
   const [weeksOffPerYear, setWeeksOffPerYear] = useState(4);
   const [profitBuffer, setProfitBuffer] = useState(10);
 
-  const safeTaxRate = Math.min(Math.max(taxRate, 0), 70) / 100;
-  const workingWeeks = Math.max(1, 52 - Math.min(Math.max(weeksOffPerYear, 0), 51));
-  const annualBillableHours = Math.max(1, workingWeeks * Math.max(1, billableHoursPerWeek));
+  const safeTargetNet = clampNonNegative(targetNetIncome);
+  const safeExpenses = clampNonNegative(annualExpenses);
+  const safeTaxRate = clampRange(taxRate, 0, 70) / 100;
+  const workingWeeks = Math.max(1, 52 - clampRange(weeksOffPerYear, 0, 51));
+  const annualBillableHours = Math.max(1, workingWeeks * clampRange(billableHoursPerWeek, 1, 80));
 
   // Gross revenue required so that (Gross - Expenses) * (1 - TaxRate) = TargetNetIncome
-  const preTaxProfitNeeded = targetNetIncome / (1 - safeTaxRate);
-  const baseRevenueNeeded = preTaxProfitNeeded + annualExpenses;
-  const totalRevenueTarget = baseRevenueNeeded * (1 + Math.max(0, profitBuffer) / 100);
+  const preTaxProfitNeeded = safeTargetNet / (1 - safeTaxRate);
+  const baseRevenueNeeded = preTaxProfitNeeded + safeExpenses;
+  const totalRevenueTarget = baseRevenueNeeded * (1 + clampRange(profitBuffer, 0, 100) / 100);
 
   const hourlyRate = totalRevenueTarget / annualBillableHours;
   const dayRate = hourlyRate * 8;
   const weeklyRevenue = totalRevenueTarget / workingWeeks;
   const monthlyRevenue = totalRevenueTarget / 12;
-  const estimatedTaxSetAside = (totalRevenueTarget - annualExpenses) * safeTaxRate;
+  const estimatedTaxSetAside = (totalRevenueTarget - safeExpenses) * safeTaxRate;
 
   const symbol = currency === "USD" ? "$" : "£";
 

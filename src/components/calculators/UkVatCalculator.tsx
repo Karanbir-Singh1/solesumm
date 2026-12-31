@@ -2,14 +2,15 @@
 
 import { useState } from "react";
 import { formatCurrencyExact } from "@/lib/site";
+import { clampNonNegative, clampRange } from "@/lib/tax-engine";
 
 export function UkVatCalculator() {
   const [amount, setAmount] = useState(1000);
   const [vatRate, setVatRate] = useState(20);
   const [mode, setMode] = useState<"add" | "remove">("add");
 
-  const safeAmount = Math.max(0, amount);
-  const safeRate = Math.max(0, vatRate) / 100;
+  const safeAmount = clampNonNegative(amount);
+  const safeRate = clampRange(vatRate, 0, 50) / 100;
 
   const netAmount = mode === "add" ? safeAmount : safeAmount / (1 + safeRate);
   const vatAmount = mode === "add" ? safeAmount * safeRate : safeAmount - netAmount;

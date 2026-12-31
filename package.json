@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test:tax": "node scripts/test-tax-engine.mjs",
+    "test:security": "node scripts/test-security.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs"
   },
   "dependencies": {

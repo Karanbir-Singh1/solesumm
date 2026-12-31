@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { formatCurrency } from "@/lib/site";
+import { clampNonNegative, clampRange } from "@/lib/tax-engine";
 
 export function EmployeeVsFreelancerCalculator() {
   const [currency, setCurrency] = useState<"USD" | "GBP">("USD");
@@ -17,16 +18,24 @@ export function EmployeeVsFreelancerCalculator() {
 
   const symbol = currency === "USD" ? "$" : "£";
 
+  const safeSalary = clampNonNegative(salary);
+  const safeMatchPct = clampRange(employerMatchPct, 0, 50);
+  const safeHealthBenefit = clampNonNegative(employerHealthBenefit);
+  const safePaidLeaveDays = clampRange(paidLeaveDays, 0, 200);
+  const safeHourlyRate = clampNonNegative(freelanceHourlyRate);
+  const safeBillableHours = clampRange(billableHoursPerWeek, 1, 80);
+  const safeExpenses = clampNonNegative(freelanceExpenses);
+  const safeExtraTaxPct = clampRange(freelanceExtraTaxPct, 0, 50);
+
   // Employee total compensation value
-  const employerRetirement = salary * (employerMatchPct / 100);
-  const employeeTotalComp = salary + employerRetirement + employerHealthBenefit;
+  const employerRetirement = safeSalary * (safeMatchPct / 100);
+  const employeeTotalComp = safeSalary + employerRetirement + safeHealthBenefit;
 
   // Freelancer equivalent working weeks (accounting for equivalent days off)
-  const workingWeeks = Math.max(1, 52 - paidLeaveDays / 5);
-  const freelanceGross = freelanceHourlyRate * billableHoursPerWeek * workingWeeks;
-  const freelanceNetBeforeExtraTax = Math.max(0, freelanceGross - freelanceExpenses);
-  const extraSelfEmploymentBurden =
-    freelanceNetBeforeExtraTax * (Math.max(0, freelanceExtraTaxPct) / 100);
+  const workingWeeks = Math.max(1, 52 - safePaidLeaveDays / 5);
+  const freelanceGross = safeHourlyRate * safeBillableHours * workingWeeks;
+  const freelanceNetBeforeExtraTax = Math.max(0, freelanceGross - safeExpenses);
+  const extraSelfEmploymentBurden = freelanceNetBeforeExtraTax * (safeExtraTaxPct / 100);
   const freelanceEquivalentComp = Math.max(
     0,
     freelanceNetBeforeExtraTax - extraSelfEmploymentBurden
@@ -34,8 +43,8 @@ export function EmployeeVsFreelancerCalculator() {
 
   const difference = freelanceEquivalentComp - employeeTotalComp;
   const breakEvenHourly =
-    (employeeTotalComp / (1 - Math.max(0, freelanceExtraTaxPct) / 100) + freelanceExpenses) /
-    Math.max(1, billableHoursPerWeek * workingWeeks);
+    (employeeTotalComp / (1 - safeExtraTaxPct / 100) + safeExpenses) /
+    Math.max(1, safeBillableHours * workingWeeks);
 
   return (
     <div className="space-y-6">

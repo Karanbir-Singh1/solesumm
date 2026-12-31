@@ -6,16 +6,22 @@ on:
   workflow_dispatch:
     inputs:
       urls:
-        description: "Optional space-separated URLs (new, modified, or deleted) to submit instead of full sitemap"
+        description: "Optional space-separated canonical URLs (https://www.solesum.com/...) to submit"
         required: false
         type: string
+
+permissions:
+  contents: read
 
 jobs:
   indexnow:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -27,9 +33,6 @@ jobs:
         run: sleep 75
 
       - name: Submit URLs to IndexNow
-        run: |
-          if [ -n "${{ inputs.urls }}" ]; then
-            node scripts/submit-indexnow.mjs ${{ inputs.urls }}
-          else
-            node scripts/submit-indexnow.mjs
-          fi
+        env:
+          INPUT_URLS: ${{ inputs.urls }}
+        run: node scripts/submit-indexnow.mjs
