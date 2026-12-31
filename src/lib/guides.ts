@@ -343,7 +343,7 @@ export const GUIDES: Guide[] = [
         heading: "The Simple Difference Between Form W-9 and Form 1099-NEC",
         paragraphs: [
           "Think of these two IRS forms as opposite halves of the same reporting loop. Form W-9 travels from YOU to your client before your first invoice is paid. It certifies your legal name (or single-member LLC name), business address, federal tax classification, and Taxpayer Identification Number (SSN or EIN) so the client can maintain compliant accounts payable records.",
-          "Form 1099-NEC (Nonemployee Compensation) travels from your CLIENT to both you and the IRS—typically by January 31 following the tax year—summarizing the total they paid you by check, ACH, bank transfer, or cash during the year. Because the IRS receives a matching copy, your reported Schedule C gross receipts should meet or exceed your combined 1099 totals.",
+          "Form 1099-NEC (Nonemployee Compensation) travels from your CLIENT to both you and the IRS—typically by January 31 following the tax year—summarizing the total they paid you by check, ACH, bank transfer, or cash during the year. For 2025 and prior tax years, clients had to issue a 1099-NEC when payments totaled $600 or more. Under the One Big Beautiful Bill Act (OBBBA), the reporting threshold increased to $2,000 for payments made on or after January 1, 2026 (adjusted annually for inflation starting in 2027). Because the IRS receives a matching copy, your reported Schedule C gross receipts should meet or exceed your combined 1099 totals.",
         ],
       },
       {

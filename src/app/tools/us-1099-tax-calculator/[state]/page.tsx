@@ -74,6 +74,16 @@ export default async function UsState1099TaxPage({
   }));
 
   const relatedStates = getRelatedStates(profile.slug);
+  const zeroTaxBaseline100k = calculateUs1099Tax({
+    grossIncome: 100000,
+    expenses: 0,
+    filingStatus: "single",
+    taxYear: "2026",
+    stateCode: "TX",
+    includeQbi: true,
+  });
+  const state100k = samples[1].res;
+  const stateDiff100k = state100k.totalTax - zeroTaxBaseline100k.totalTax;
 
   return (
     <ToolLayout
@@ -130,6 +140,39 @@ export default async function UsState1099TaxPage({
           </h2>
           <p className="text-sm leading-relaxed text-slate-600">{profile.stateRulesSummary}</p>
           <p className="text-sm leading-relaxed text-slate-600">{profile.localNote}</p>
+
+          <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-4">
+            <h3 className="text-sm font-bold text-[#0B132B]">
+              {profile.name} 1099 Tax Snapshot vs. 0%-Income-Tax States (2026)
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+              {profile.hasIncomeTax ? (
+                <>
+                  <strong>{profile.name} ({profile.abbr})</strong> charges state income tax on
+                  self-employment profit ({profile.headlineNote}). On{" "}
+                  <strong>$100,000</strong> of 2026 net profit (Single, QBI enabled), you pay an
+                  estimated <strong>{formatCurrency(state100k.stateIncomeTax, "USD")}</strong> in{" "}
+                  {profile.abbr} state tax—putting your combined bill at{" "}
+                  <strong>{formatCurrency(state100k.totalTax, "USD")}</strong> (
+                  <strong>+{formatCurrency(stateDiff100k, "USD")}/yr</strong> or{" "}
+                  <strong>{formatCurrency(state100k.monthlySetAside, "USD")}/mo</strong> reserved)
+                  versus <strong>{formatCurrency(zeroTaxBaseline100k.totalTax, "USD")}</strong> in
+                  a 0%-income-tax state like Texas, Florida, or Nevada.
+                </>
+              ) : (
+                <>
+                  <strong>{profile.name} ({profile.abbr})</strong> levies{" "}
+                  <strong>0% state personal income tax</strong> ({profile.headlineNote}). On{" "}
+                  <strong>$100,000</strong> of 2026 net profit (Single, QBI enabled), your
+                  estimated federal-only bill is{" "}
+                  <strong>{formatCurrency(state100k.totalTax, "USD")}</strong> (
+                  <strong>{formatCurrency(state100k.monthlySetAside, "USD")}/mo</strong> reserved),
+                  leaving <strong>{formatCurrency(state100k.takeHomePay, "USD")}</strong> in
+                  take-home pay before any applicable local or gross-receipts filings.
+                </>
+              )}
+            </p>
+          </div>
 
           <h3 className="text-base font-bold text-slate-900">
             2026 {profile.name} Worked Examples (Single Filer, Net Schedule C Profit)
@@ -207,13 +250,15 @@ export default async function UsState1099TaxPage({
         },
         {
           question: `When are quarterly estimated taxes due in ${profile.name}?`,
-          answer:
-            "Federal IRS Form 1040-ES quarterly deadlines are April 15, June 15, September 15, and January 15 (shifted to the next business day on weekends/holidays). States with income tax generally follow the same quarterly schedule.",
+          answer: profile.hasIncomeTax
+            ? `Federal IRS Form 1040-ES deadlines are April 15, June 15, September 15, and January 15 (shifted to the next business day on weekends/holidays). Because ${profile.name} levies state income tax, plan separate state estimated payments alongside your federal installments.`
+            : `In ${profile.name} (0% state personal income tax), individual quarterly estimated payments go solely to the IRS via Form 1040-ES on April 15, June 15, September 15, and January 15 (shifted on weekends/holidays).`,
         },
         {
-          question: "How does the IRS quarterly safe harbor rule prevent penalties?",
-          answer:
-            "You generally avoid federal underpayment penalties if you pay at least 90% of your current-year tax liability or 100% of your prior-year tax (110% if your prior-year AGI exceeded $150,000) through quarterly installments.",
+          question: `How does ${profile.name}'s 1099 tax burden compare to a 0%-income-tax state?`,
+          answer: profile.hasIncomeTax
+            ? `At $100,000 net profit in 2026 (Single filer), ${profile.name} adds roughly ${formatCurrency(stateDiff100k, "USD")} in estimated state income tax per year compared to a 0%-income-tax state (total ${formatCurrency(state100k.totalTax, "USD")} vs. ${formatCurrency(zeroTaxBaseline100k.totalTax, "USD")}).`
+            : `${profile.name} matches the lowest personal income tax baseline in the US at 0%, so 1099 contractors pay the same ${formatCurrency(state100k.totalTax, "USD")} federal bill at $100,000 net profit (Single, 2026) as freelancers in other no-income-tax states.`,
         },
       ]}
     >

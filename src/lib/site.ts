@@ -33,7 +33,7 @@ export const SITE_CONFIG = {
   url: "https://www.solesum.com",
   email: "hello@solesum.com",
   editorialTeam: "SoleSum Editorial Team",
-  lastReviewed: "2026-12-30",
+  lastReviewed: "2026-12-31",
   // Advertising stays disabled until Google AdSense is formally approved.
   adsEnabled: false,
   adsensePublisherId: "",
