@@ -65,6 +65,7 @@ export function StateDirectory({ states }: StateDirectoryProps) {
           <Link
             key={s.slug}
             href={`/tools/us-1099-tax-calculator/${s.slug}`}
+            prefetch={false}
             className="flex items-center justify-between rounded-lg border border-stone-200 bg-[#FAF9F6] px-3 py-2 text-xs font-semibold text-slate-800 transition hover:border-emerald-400 hover:bg-emerald-50/60 hover:text-emerald-900"
           >
             <span className="truncate">{s.name}</span>

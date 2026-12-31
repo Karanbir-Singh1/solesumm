@@ -8,6 +8,7 @@ export interface ToolMeta {
   region: Region;
   badge: string;
   category: "Tax" | "Pricing" | "Comparison" | "Billing";
+  lastModified: string;
 }
 
 export interface AffiliateOffer {
@@ -49,6 +50,7 @@ export const TOOLS: ToolMeta[] = [
     region: "both",
     badge: "US & UK",
     category: "Pricing",
+    lastModified: "2026-12-31",
   },
   {
     slug: "us-1099-tax-calculator",
@@ -59,6 +61,7 @@ export const TOOLS: ToolMeta[] = [
     region: "us",
     badge: "US Only",
     category: "Tax",
+    lastModified: "2026-12-31",
   },
   {
     slug: "uk-self-assessment-calculator",
@@ -69,6 +72,7 @@ export const TOOLS: ToolMeta[] = [
     region: "uk",
     badge: "UK Only",
     category: "Tax",
+    lastModified: "2026-12-31",
   },
   {
     slug: "employee-vs-freelancer",
@@ -79,6 +83,7 @@ export const TOOLS: ToolMeta[] = [
     region: "both",
     badge: "US & UK",
     category: "Comparison",
+    lastModified: "2026-12-31",
   },
   {
     slug: "invoice-generator",
@@ -89,6 +94,7 @@ export const TOOLS: ToolMeta[] = [
     region: "both",
     badge: "US & UK",
     category: "Billing",
+    lastModified: "2026-12-31",
   },
   {
     slug: "uk-vat-calculator",
@@ -99,6 +105,7 @@ export const TOOLS: ToolMeta[] = [
     region: "uk",
     badge: "UK Only",
     category: "Tax",
+    lastModified: "2026-12-31",
   },
   {
     slug: "hourly-to-salary-calculator",
@@ -109,6 +116,7 @@ export const TOOLS: ToolMeta[] = [
     region: "both",
     badge: "US & UK",
     category: "Pricing",
+    lastModified: "2026-12-31",
   },
   {
     slug: "uk-sole-trader-vs-ltd",
@@ -119,6 +127,7 @@ export const TOOLS: ToolMeta[] = [
     region: "uk",
     badge: "UK Only",
     category: "Comparison",
+    lastModified: "2026-12-31",
   },
   {
     slug: "uk-dividend-tax-calculator",
@@ -129,6 +138,7 @@ export const TOOLS: ToolMeta[] = [
     region: "uk",
     badge: "UK Only",
     category: "Tax",
+    lastModified: "2026-12-31",
   },
 ];
 

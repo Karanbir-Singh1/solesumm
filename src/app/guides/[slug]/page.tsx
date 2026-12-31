@@ -109,7 +109,7 @@ export default async function GuideDetailPage({
       inLanguage: "en",
       wordCount,
       datePublished: guide.datePublished,
-      dateModified: SITE_CONFIG.lastReviewed,
+      dateModified: guide.lastModified,
       citation: officialSources.map((s) => s.href),
       author: {
         "@type": "Organization",
@@ -164,7 +164,7 @@ export default async function GuideDetailPage({
           <span className="text-slate-500">{readMinutes} min read</span>
           <span className="inline-flex items-center gap-1 text-slate-500">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
-            {SITE_CONFIG.editorialTeam} · Reviewed {SITE_CONFIG.lastReviewed}
+            {SITE_CONFIG.editorialTeam} · Updated {guide.lastModified}
           </span>
         </div>
         <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">

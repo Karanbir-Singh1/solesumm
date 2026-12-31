@@ -49,6 +49,7 @@ export function UkIncomeDirectory({ profiles }: UkIncomeDirectoryProps) {
           <Link
             key={p.slug}
             href={`/tools/uk-self-assessment-calculator/${p.slug}`}
+            prefetch={false}
             className="flex items-center justify-between rounded-lg border border-stone-200 bg-[#FAF9F6] px-3 py-2 text-xs font-semibold text-slate-800 transition hover:border-emerald-400 hover:bg-emerald-50/60 hover:text-emerald-900"
           >
             <span>{p.label} Profit</span>

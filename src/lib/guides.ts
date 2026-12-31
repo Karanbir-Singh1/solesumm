@@ -14,6 +14,7 @@ export interface Guide {
   region: Region;
   badge: string;
   datePublished: string;
+  lastModified: string;
   readTime: string;
   relatedToolHref: string;
   relatedToolLabel: string;
@@ -31,6 +32,7 @@ export const GUIDES: Guide[] = [
     region: "us",
     badge: "US Tax Guide",
     datePublished: "2026-12-20",
+    lastModified: "2026-12-31",
     readTime: "6 min read",
     relatedToolHref: "/tools/us-1099-tax-calculator",
     relatedToolLabel: "Open US 1099 Tax Calculator",
@@ -91,6 +93,7 @@ export const GUIDES: Guide[] = [
     region: "uk",
     badge: "UK Tax Guide",
     datePublished: "2026-12-20",
+    lastModified: "2026-12-31",
     readTime: "7 min read",
     relatedToolHref: "/tools/uk-sole-trader-vs-ltd",
     relatedToolLabel: "Open Sole Trader vs. Ltd Calculator",
@@ -149,6 +152,7 @@ export const GUIDES: Guide[] = [
     region: "both",
     badge: "US & UK Checklist",
     datePublished: "2026-12-20",
+    lastModified: "2026-12-31",
     readTime: "6 min read",
     relatedToolHref: "/tools/freelance-rate-calculator",
     relatedToolLabel: "Open Freelance Rate Calculator",
@@ -204,6 +208,7 @@ export const GUIDES: Guide[] = [
     region: "both",
     badge: "Pricing Playbook",
     datePublished: "2026-12-20",
+    lastModified: "2026-12-31",
     readTime: "6 min read",
     relatedToolHref: "/tools/freelance-rate-calculator",
     relatedToolLabel: "Calculate Your Rate Now",
@@ -264,6 +269,7 @@ export const GUIDES: Guide[] = [
     region: "uk",
     badge: "UK Setup Guide",
     datePublished: "2026-12-20",
+    lastModified: "2026-12-31",
     readTime: "6 min read",
     relatedToolHref: "/tools/uk-self-assessment-calculator",
     relatedToolLabel: "Estimate Your UK Tax Bill",
@@ -330,6 +336,7 @@ export const GUIDES: Guide[] = [
     region: "us",
     badge: "US Forms Guide",
     datePublished: "2026-12-20",
+    lastModified: "2026-12-31",
     readTime: "6 min read",
     relatedToolHref: "/tools/us-1099-tax-calculator",
     relatedToolLabel: "Open US 1099 Tax Calculator",
@@ -383,6 +390,7 @@ export const GUIDES: Guide[] = [
     region: "uk",
     badge: "UK Compliance",
     datePublished: "2026-12-20",
+    lastModified: "2026-12-31",
     readTime: "6 min read",
     relatedToolHref: "/tools/uk-self-assessment-calculator",
     relatedToolLabel: "Calculate UK Self-Assessment",
@@ -446,6 +454,7 @@ export const GUIDES: Guide[] = [
     region: "both",
     badge: "US & UK Billing",
     datePublished: "2026-12-20",
+    lastModified: "2026-12-31",
     readTime: "6 min read",
     relatedToolHref: "/tools/invoice-generator",
     relatedToolLabel: "Create a Free Invoice",
@@ -499,6 +508,7 @@ export const GUIDES: Guide[] = [
     region: "us",
     badge: "US Business Structure",
     datePublished: "2026-12-20",
+    lastModified: "2026-12-31",
     readTime: "6 min read",
     relatedToolHref: "/tools/us-1099-tax-calculator",
     relatedToolLabel: "Estimate Your 1099 Taxes",
@@ -557,6 +567,7 @@ export const GUIDES: Guide[] = [
     region: "uk",
     badge: "UK VAT Guide",
     datePublished: "2026-12-20",
+    lastModified: "2026-12-31",
     readTime: "6 min read",
     relatedToolHref: "/tools/uk-vat-calculator",
     relatedToolLabel: "Open UK VAT Calculator",

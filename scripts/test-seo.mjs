@@ -7,6 +7,7 @@
  */
 
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { SITE_CONFIG, TOOLS, canonicalUrl } from "../src/lib/site.ts";
 import { US_STATE_TAX_PROFILES, UK_INCOME_PROFILES } from "../src/lib/seo-pages.ts";
 import { GUIDES } from "../src/lib/guides.ts";
@@ -114,6 +115,22 @@ test("All 10 guides have unique metaTitle (<=55), description (120-165), >=400 w
     }, 0);
     assert.ok(words >= 400, `Guide ${g.slug} too thin (${words} body words)`);
   }
+});
+
+test("Sitemap and content metadata use genuine per-route ISO lastModified dates", () => {
+  const isoDateRe = /^\d{4}-\d{2}-\d{2}$/;
+  for (const t of TOOLS) {
+    assert.match(t.lastModified, isoDateRe, `Invalid lastModified on tool ${t.slug}: ${t.lastModified}`);
+  }
+  for (const g of GUIDES) {
+    assert.match(g.lastModified, isoDateRe, `Invalid lastModified on guide ${g.slug}: ${g.lastModified}`);
+    assert.ok(g.lastModified >= g.datePublished, `lastModified precedes datePublished on guide ${g.slug}`);
+  }
+  const sitemapSource = fs.readFileSync(new URL("../src/app/sitemap.ts", import.meta.url), "utf8");
+  assert.ok(
+    !sitemapSource.includes("SITE_CONFIG.lastReviewed"),
+    "sitemap.ts must not blanket-assign SITE_CONFIG.lastReviewed to routes"
+  );
 });
 
 console.log(`\nAll ${passed} SEO integrity tests passed.`);
