@@ -3,9 +3,9 @@ import { ToolLayout } from "@/components/ToolLayout";
 import { FreelanceRateCalculator } from "@/components/calculators/FreelanceRateCalculator";
 
 export const metadata: Metadata = {
-  title: "Freelance Hourly & Day Rate Calculator (US $ & UK Contractor Rate)",
+  title: "Freelance Hourly & UK Day Rate Calculator",
   description:
-    "Free freelance hourly rate and UK contractor day rate calculator. Work backward from your target salary after taxes, expenses, and unpaid time off—no sign-up.",
+    "Free freelance hourly rate and UK contractor day rate calculator. Set profitable rates after taxes, overhead & unpaid leave—no sign-up needed.",
   alternates: { canonical: "/tools/freelance-rate-calculator" },
 };
 
@@ -18,6 +18,28 @@ export default function FreelanceRateCalculatorPage() {
       badge="US & UK Pricing Tool"
       adSlotPrefix="rate-calc"
       canonicalPath="/tools/freelance-rate-calculator"
+      relatedLinks={[
+        {
+          href: "/guides/how-to-set-freelance-rates",
+          label: "How to Set Freelance Rates Guide",
+          description: "Turn your minimum hourly floor into profitable project quotes.",
+        },
+        {
+          href: "/tools/employee-vs-freelancer",
+          label: "1099 vs. W-2 / PAYE Comparison",
+          description: "Compare a full-time job offer with PTO & benefits vs. freelancing.",
+        },
+        {
+          href: "/tools/hourly-to-salary-calculator",
+          label: "Hourly to Salary Converter",
+          description: "Quickly translate between hourly, daily, monthly & annual gross pay.",
+        },
+        {
+          href: "/tools/invoice-generator",
+          label: "Free Invoice Generator (PDF)",
+          description: "Bill clients cleanly in USD ($) or GBP (£) with zero watermarks.",
+        },
+      ]}
       guideContent={
         <>
           <h2 className="text-xl font-bold text-slate-900">

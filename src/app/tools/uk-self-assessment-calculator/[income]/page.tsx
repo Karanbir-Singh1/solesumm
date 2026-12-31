@@ -26,8 +26,8 @@ export async function generateMetadata({
   const profile = getUkIncomeProfile(income);
   if (!profile) return { title: "UK Self-Assessment Tax Breakdown" };
   return {
-    title: `Self-Employed Tax on ${profile.label} (UK 2026/27 Sole Trader Take-Home Pay)`,
-    description: `How much tax do you pay on ${profile.label} self-employed profit in the UK? Calculate 2025/26 & 2026/27 Income Tax (England/Wales/NI & Scotland), Class 4 National Insurance, Payments on Account, and net take-home pay.`,
+    title: `Self-Employed Tax on ${profile.label} (UK 2026/27)`,
+    description: `Calculate 2026/27 UK self-employed tax on ${profile.label} profit: Income Tax (rUK & Scotland), Class 4 NI, Payments on Account & net take-home pay.`,
     alternates: { canonical: `/tools/uk-self-assessment-calculator/${profile.slug}` },
   };
 }
@@ -80,6 +80,28 @@ export default async function UkIncomeBreakdownPage({
         name: "UK Self-Employed Tax Calculator",
         href: "/tools/uk-self-assessment-calculator",
       }}
+      relatedLinks={[
+        {
+          href: "/tools/uk-sole-trader-vs-ltd",
+          label: "Sole Trader vs. Limited Company",
+          description: `Compare take-home pay at ${profile.label} profit under both structures.`,
+        },
+        {
+          href: "/tools/uk-dividend-tax-calculator",
+          label: "UK Dividend Tax Calculator",
+          description: "Model 2026/27 director salary and dividend splits.",
+        },
+        {
+          href: "/guides/uk-making-tax-digital-mtd-guide",
+          label: "Making Tax Digital (MTD) Guide",
+          description: "Check whether the £50k (2026) or £30k (2027) rule applies to you.",
+        },
+        {
+          href: "/guides/uk-vat-registration-threshold-guide",
+          label: "UK VAT Threshold Guide (£90,000)",
+          description: "How the rolling 12-month HMRC VAT registration test works.",
+        },
+      ]}
       sources={[
         {
           label: "GOV.UK Income Tax Rates & Personal Allowances (2025/26 & 2026/27)",

@@ -4,7 +4,7 @@ import { SITE_CONFIG } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Affiliate Disclosure",
   description:
-    "Clear disclosure of how SoleSum links to third-party accounting, banking, and software tools for freelancers.",
+    "Full FTC and UK CMA/ASA disclosure explaining how SoleSum links to third-party accounting, banking, and software tools without affecting calculator math.",
   alternates: { canonical: "/affiliate-disclosure" },
 };
 

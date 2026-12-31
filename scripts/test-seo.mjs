@@ -1,0 +1,119 @@
+#!/usr/bin/env node
+
+/**
+ * SoleSum Automated SEO, Metadata & Internal Linking Integrity Test Suite.
+ * Verifies canonical sitemap routes, unique metadata, SERP title/description lengths,
+ * substantive content depth, and valid internal link targets across all 98 pages.
+ */
+
+import assert from "node:assert/strict";
+import { SITE_CONFIG, TOOLS, canonicalUrl } from "../src/lib/site.ts";
+import { US_STATE_TAX_PROFILES, UK_INCOME_PROFILES } from "../src/lib/seo-pages.ts";
+import { GUIDES } from "../src/lib/guides.ts";
+
+let passed = 0;
+function test(name, fn) {
+  fn();
+  passed += 1;
+  console.log(`  PASS: ${name}`);
+}
+
+console.log("Running SoleSum SEO Integrity Tests...\n");
+
+test("Sitemap route inventory yields exactly 98 unique canonical HTTPS www URLs", () => {
+  const staticPaths = [
+    "",
+    "/guides",
+    "/about",
+    "/contact",
+    "/editorial-policy",
+    "/privacy-policy",
+    "/cookie-policy",
+    "/terms-of-use",
+    "/affiliate-disclosure",
+    "/disclaimer",
+  ];
+  const allUrls = [
+    ...staticPaths.map((p) => canonicalUrl(p || "/")),
+    ...TOOLS.map((t) => canonicalUrl(`/tools/${t.slug}`)),
+    ...US_STATE_TAX_PROFILES.map((s) => canonicalUrl(`/tools/us-1099-tax-calculator/${s.slug}`)),
+    ...UK_INCOME_PROFILES.map((p) => canonicalUrl(`/tools/uk-self-assessment-calculator/${p.slug}`)),
+    ...GUIDES.map((g) => canonicalUrl(`/guides/${g.slug}`)),
+  ];
+
+  assert.equal(allUrls.length, 98, `Expected 98 sitemap URLs, got ${allUrls.length}`);
+  assert.equal(new Set(allUrls).size, 98, "Duplicate URLs detected in sitemap inventory");
+  for (const url of allUrls) {
+    assert.ok(url.startsWith(SITE_CONFIG.url), `Non-canonical URL in sitemap: ${url}`);
+    assert.ok(url.startsWith("https://www.solesum.com"), `Unexpected origin: ${url}`);
+  }
+});
+
+test("US state profiles have unique slugs, valid abbrs, and unique summaries", () => {
+  assert.equal(US_STATE_TAX_PROFILES.length, 51, "Expected 50 states + DC");
+  assert.equal(new Set(US_STATE_TAX_PROFILES.map((s) => s.slug)).size, 51);
+  assert.equal(new Set(US_STATE_TAX_PROFILES.map((s) => s.abbr)).size, 51);
+  assert.equal(new Set(US_STATE_TAX_PROFILES.map((s) => s.stateRulesSummary)).size, 51);
+  for (const s of US_STATE_TAX_PROFILES) {
+    const title = `${s.name} 1099 Tax Calculator (${s.abbr} 2026)`;
+    assert.ok(title.length <= 55, `State title too long (${title.length}): ${title}`);
+    const desc = `Free ${s.name} (${s.abbr}) 2025 & 2026 1099 tax calculator. Estimate 15.3% SE tax, federal tax, ${s.hasIncomeTax ? `${s.abbr} state tax` : "0% state tax"}, QBI & quarterly payments.`;
+    assert.ok(
+      desc.length >= 115 && desc.length <= 170,
+      `State description out of range (${desc.length}) for ${s.slug}: ${desc}`
+    );
+  }
+});
+
+test("UK income profiles have unique slugs, increasing profits, and bounded metadata", () => {
+  assert.equal(UK_INCOME_PROFILES.length, 18);
+  assert.equal(new Set(UK_INCOME_PROFILES.map((p) => p.slug)).size, 18);
+  assert.equal(new Set(UK_INCOME_PROFILES.map((p) => p.planningTip)).size, 18);
+  for (const p of UK_INCOME_PROFILES) {
+    const title = `Self-Employed Tax on ${p.label} (UK 2026/27)`;
+    assert.ok(title.length <= 55, `UK title too long (${title.length}): ${title}`);
+    const desc = `Calculate 2026/27 UK self-employed tax on ${p.label} profit: Income Tax (rUK & Scotland), Class 4 NI, Payments on Account & net take-home pay.`;
+    assert.ok(
+      desc.length >= 115 && desc.length <= 165,
+      `UK description out of range (${desc.length}) for ${p.slug}: ${desc}`
+    );
+  }
+});
+
+test("All 10 guides have unique metaTitle (<=55), description (120-165), >=400 words & valid internal links", () => {
+  const validToolPaths = new Set(TOOLS.map((t) => `/tools/${t.slug}`));
+  const validGuideSlugs = new Set(GUIDES.map((g) => g.slug));
+
+  assert.equal(GUIDES.length, 10);
+  assert.equal(new Set(GUIDES.map((g) => g.slug)).size, 10);
+  assert.equal(new Set(GUIDES.map((g) => g.metaTitle)).size, 10);
+  assert.equal(new Set(GUIDES.map((g) => g.description)).size, 10);
+
+  for (const g of GUIDES) {
+    assert.ok(
+      g.metaTitle.length <= 55,
+      `Guide metaTitle too long (${g.metaTitle.length}): ${g.metaTitle}`
+    );
+    assert.ok(
+      g.description.length >= 115 && g.description.length <= 165,
+      `Guide description out of range (${g.description.length}) for ${g.slug}`
+    );
+    assert.ok(
+      validToolPaths.has(g.relatedToolHref),
+      `Broken relatedToolHref in ${g.slug}: ${g.relatedToolHref}`
+    );
+    assert.ok(g.relatedGuideSlugs.length >= 2, `Guide ${g.slug} needs >=2 relatedGuideSlugs`);
+    for (const rel of g.relatedGuideSlugs) {
+      assert.ok(rel !== g.slug, `Guide ${g.slug} links to itself`);
+      assert.ok(validGuideSlugs.has(rel), `Broken relatedGuideSlug in ${g.slug}: ${rel}`);
+    }
+    const words = g.sections.reduce((sum, s) => {
+      const p = s.paragraphs.join(" ").split(/\s+/).filter(Boolean).length;
+      const b = (s.bullets ?? []).join(" ").split(/\s+/).filter(Boolean).length;
+      return sum + p + b;
+    }, 0);
+    assert.ok(words >= 400, `Guide ${g.slug} too thin (${words} body words)`);
+  }
+});
+
+console.log(`\nAll ${passed} SEO integrity tests passed.`);

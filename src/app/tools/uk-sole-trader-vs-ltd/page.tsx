@@ -3,9 +3,9 @@ import { ToolLayout } from "@/components/ToolLayout";
 import { UkSoleTraderVsLtdCalculator } from "@/components/calculators/UkSoleTraderVsLtdCalculator";
 
 export const metadata: Metadata = {
-  title: "UK Sole Trader vs. Limited Company Calculator (2025/26 & 2026/27)",
+  title: "UK Sole Trader vs. Limited Company Calculator 2026/27",
   description:
-    "Compare 2025/26 & 2026/27 UK Sole Trader Income Tax & Class 4 NI against Limited Company Corporation Tax, director salary, and dividend tax.",
+    "Compare 2025/26 & 2026/27 UK Sole Trader Income Tax & Class 4 NI against Limited Company Corporation Tax, director salary, dividend tax & fees.",
   alternates: { canonical: "/tools/uk-sole-trader-vs-ltd" },
 };
 
@@ -18,6 +18,28 @@ export default function UkSoleTraderVsLtdPage() {
       badge="United Kingdom (Sole Trader vs Ltd)"
       adSlotPrefix="uk-st-vs-ltd"
       canonicalPath="/tools/uk-sole-trader-vs-ltd"
+      relatedLinks={[
+        {
+          href: "/tools/uk-dividend-tax-calculator",
+          label: "UK Dividend Tax Calculator",
+          description: "Break down 2026/27 dividend tax bands and optimal director salary.",
+        },
+        {
+          href: "/tools/uk-self-assessment-calculator",
+          label: "UK Self-Employed Tax Calculator",
+          description: "Model Scottish bands, pension relief, Student Loans & POA.",
+        },
+        {
+          href: "/guides/uk-sole-trader-vs-limited-company",
+          label: "Sole Trader vs. Ltd Guide",
+          description: "When incorporating beats staying sole trader after fees & admin.",
+        },
+        {
+          href: "/guides/uk-vat-registration-threshold-guide",
+          label: "UK VAT Threshold Guide (£90,000)",
+          description: "Plan for mandatory VAT registration and the Flat Rate Scheme.",
+        },
+      ]}
       sources={[
         {
           label: "GOV.UK Corporation Tax Rates & Marginal Relief",

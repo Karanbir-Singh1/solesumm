@@ -43,8 +43,8 @@ export async function generateMetadata({
   const profile = getUsStateProfile(state);
   if (!profile) return { title: "US 1099 Tax Calculator" };
   return {
-    title: `${profile.name} 1099 Tax Calculator (2025 & 2026 ${profile.abbr} Self-Employment Tax)`,
-    description: `Free ${profile.name} (${profile.abbr}) 2025 & 2026 1099 self-employment tax calculator. Estimate 15.3% SE tax, federal income tax, ${profile.hasIncomeTax ? `${profile.name} state tax` : "0% state income tax"}, QBI deduction, and IRS Form 1040-ES quarterly payments.`,
+    title: `${profile.name} 1099 Tax Calculator (${profile.abbr} 2026)`,
+    description: `Free ${profile.name} (${profile.abbr}) 2025 & 2026 1099 tax calculator. Estimate 15.3% SE tax, federal tax, ${profile.hasIncomeTax ? `${profile.abbr} state tax` : "0% state tax"}, QBI & quarterly payments.`,
     alternates: { canonical: `/tools/us-1099-tax-calculator/${profile.slug}` },
   };
 }
@@ -87,6 +87,28 @@ export default async function UsState1099TaxPage({
         name: "US 1099 Tax Calculator",
         href: "/tools/us-1099-tax-calculator",
       }}
+      relatedLinks={[
+        {
+          href: "/guides/us-1099-quarterly-taxes",
+          label: "US 1099 Quarterly Taxes Guide",
+          description: "Form 1040-ES deadlines, safe harbor rules & monthly savings targets.",
+        },
+        {
+          href: "/guides/w9-vs-1099-nec-explained",
+          label: "W-9 vs. 1099-NEC Explained",
+          description: "Reporting rules, 1099-K overlaps & getting an EIN for clients.",
+        },
+        {
+          href: "/guides/freelance-tax-deductions-us-uk",
+          label: "Schedule C Deductions Checklist",
+          description: "Legitimate business write-offs to lower your 1099 taxable profit.",
+        },
+        {
+          href: "/tools/employee-vs-freelancer",
+          label: "1099 vs. W-2 Take-Home Calculator",
+          description: "Compare a full-time W-2 package against your contract rate.",
+        },
+      ]}
       sources={[
         {
           label: "IRS Self-Employed Individuals Tax Center (Schedule SE & Form 1040-ES)",

@@ -15,6 +15,12 @@ export interface OfficialSource {
   url: string;
 }
 
+export interface RelatedLink {
+  href: string;
+  label: string;
+  description: string;
+}
+
 interface ToolLayoutProps {
   title: string;
   subtitle: string;
@@ -24,6 +30,7 @@ interface ToolLayoutProps {
   canonicalPath?: string;
   parentBreadcrumb?: { name: string; href: string };
   sources?: OfficialSource[];
+  relatedLinks?: RelatedLink[];
   children: React.ReactNode;
   guideContent: React.ReactNode;
   faqs: FaqItem[];
@@ -38,6 +45,7 @@ export function ToolLayout({
   canonicalPath,
   parentBreadcrumb,
   sources,
+  relatedLinks,
   children,
   guideContent,
   faqs,
@@ -166,6 +174,29 @@ export function ToolLayout({
       <div className="grid gap-8 lg:grid-cols-3 print:hidden">
         <article className="space-y-5 rounded-2xl border border-stone-200/90 bg-white p-6 shadow-xs lg:col-span-2 sm:p-8">
           {guideContent}
+          {relatedLinks && relatedLinks.length > 0 && (
+            <div className="mt-6 border-t border-stone-200 pt-5">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Related Calculators &amp; Guides
+              </h3>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {relatedLinks.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="group rounded-xl border border-stone-200 bg-[#FAF9F6] p-3.5 transition hover:border-emerald-400 hover:bg-emerald-50/50"
+                  >
+                    <p className="text-xs font-bold text-[#0B132B] group-hover:text-emerald-800">
+                      {item.label} →
+                    </p>
+                    <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
+                      {item.description}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
           {sources && sources.length > 0 && (
             <div className="mt-6 border-t border-stone-200 pt-5">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">

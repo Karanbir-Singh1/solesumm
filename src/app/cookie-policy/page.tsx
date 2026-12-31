@@ -5,7 +5,7 @@ import { SITE_CONFIG } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Cookie Policy",
   description:
-    "How SoleSum uses essential browser storage, future advertising cookies, and UK/EEA consent management.",
+    "Understand how SoleSum handles browser-side storage, zero account cookies, future advertising cookies, and UK/EEA GDPR consent management.",
   alternates: { canonical: "/cookie-policy" },
 };
 

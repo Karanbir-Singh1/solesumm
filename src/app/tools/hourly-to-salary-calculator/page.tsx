@@ -3,11 +3,25 @@ import { ToolLayout } from "@/components/ToolLayout";
 import { HourlyToSalaryCalculator } from "@/components/calculators/HourlyToSalaryCalculator";
 
 export const metadata: Metadata = {
-  title: "Hourly to Salary & Day Rate Converter (US $ & UK £)",
+  title: "Hourly to Salary & Day Rate Converter (US & UK)",
   description:
-    "Convert an hourly rate to annual salary or salary to hourly, daily, weekly, and monthly pay in USD ($) or GBP (£).",
+    "Convert any hourly rate to annual salary—or salary to hourly, daily, weekly, and monthly pay—in USD ($) or GBP (£) with custom working weeks.",
   alternates: { canonical: "/tools/hourly-to-salary-calculator" },
 };
+
+const WORKED_ROWS = [
+  { rate: "$35/hr", fullYear: "$72,800", freelance: "$67,200", monthly: "$6,067" },
+  { rate: "$50/hr", fullYear: "$104,000", freelance: "$96,000", monthly: "$8,667" },
+  { rate: "$75/hr", fullYear: "$156,000", freelance: "$144,000", monthly: "$13,000" },
+  { rate: "$100/hr", fullYear: "$208,000", freelance: "$192,000", monthly: "$17,333" },
+];
+
+const UK_WORKED_ROWS = [
+  { rate: "£30/hr", fullYear: "£58,500", contractor: "£51,750", monthly: "£4,875" },
+  { rate: "£45/hr", fullYear: "£87,750", contractor: "£77,625", monthly: "£7,313" },
+  { rate: "£60/hr", fullYear: "£117,000", contractor: "£103,500", monthly: "£9,750" },
+  { rate: "£80/hr", fullYear: "£156,000", contractor: "£138,000", monthly: "£13,000" },
+];
 
 export default function HourlyToSalaryPage() {
   return (
@@ -18,21 +32,100 @@ export default function HourlyToSalaryPage() {
       badge="US & UK Pay Converter"
       adSlotPrefix="hourly-salary"
       canonicalPath="/tools/hourly-to-salary-calculator"
+      relatedLinks={[
+        {
+          href: "/tools/freelance-rate-calculator",
+          label: "Freelance Rate Calculator",
+          description: "Factor in taxes, overhead, profit buffer & unbilled admin hours.",
+        },
+        {
+          href: "/tools/employee-vs-freelancer",
+          label: "1099 vs. W-2 / PAYE Comparison",
+          description: "Compare a full-time benefits package against a contract rate.",
+        },
+        {
+          href: "/guides/how-to-set-freelance-rates",
+          label: "How to Set Freelance Rates Guide",
+          description: "Avoid the 2,080-hour pricing trap and build a profitable floor rate.",
+        },
+        {
+          href: "/tools/us-1099-tax-calculator",
+          label: "US 1099 Tax Calculator",
+          description: "Estimate take-home pay after 15.3% SE tax & quarterly IRS payments.",
+        },
+      ]}
       guideContent={
         <>
           <h2 className="text-xl font-bold text-slate-900">
             How Hourly-to-Salary Conversion Works
           </h2>
           <p className="text-sm leading-relaxed text-slate-600">
-            For a standard full-time US role (40 hours/week × 52 weeks = 2,080 hours/year),
-            multiplying an hourly rate by 2,080 gives your gross annual salary. For example,{" "}
-            <strong>$50/hour equals $104,000/year</strong>.
+            For a standard full-time US role (40 hours/week × 52 weeks ={" "}
+            <strong>2,080 hours/year</strong>), multiplying an hourly rate by 2,080 gives your
+            gross annual salary before taxes. In the UK, many salaried roles use a{" "}
+            <strong>37.5-hour week</strong> (1,950 hours/year).
           </p>
           <p className="text-sm leading-relaxed text-slate-600">
-            In the UK, many salaried roles use a <strong>37.5-hour week</strong> (1,950
-            hours/year). If you are freelancing or contracting without paid holiday, reduce
-            &ldquo;Paid Weeks per Year&rdquo; to <strong>46–48 weeks</strong> to see your realistic
-            annual gross earnings.
+            If you work as a 1099 contractor or UK freelancer without paid annual leave, reduce
+            &ldquo;Paid Weeks per Year&rdquo; to <strong>46–48 weeks</strong> and account for
+            non-billable sales and admin time so your annual projection stays realistic.
+          </p>
+
+          <h3 className="text-base font-bold text-slate-900">
+            US Hourly-to-Salary Reference Table (40 hrs/week)
+          </h3>
+          <div className="overflow-x-auto rounded-xl border border-stone-200">
+            <table className="w-full text-left text-xs text-slate-700">
+              <thead className="bg-stone-50 font-semibold text-slate-900">
+                <tr>
+                  <th className="px-4 py-2.5">Hourly Rate</th>
+                  <th className="px-4 py-2.5">52 Weeks (W-2)</th>
+                  <th className="px-4 py-2.5">48 Weeks (No PTO)</th>
+                  <th className="px-4 py-2.5">Monthly Gross (52w)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-stone-200">
+                {WORKED_ROWS.map((r) => (
+                  <tr key={r.rate}>
+                    <td className="px-4 py-2.5 font-semibold text-slate-900">{r.rate}</td>
+                    <td className="px-4 py-2.5">{r.fullYear}</td>
+                    <td className="px-4 py-2.5 text-emerald-800 font-medium">{r.freelance}</td>
+                    <td className="px-4 py-2.5">{r.monthly}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h3 className="text-base font-bold text-slate-900">
+            UK Hourly-to-Salary Reference Table (37.5 hrs/week)
+          </h3>
+          <div className="overflow-x-auto rounded-xl border border-stone-200">
+            <table className="w-full text-left text-xs text-slate-700">
+              <thead className="bg-stone-50 font-semibold text-slate-900">
+                <tr>
+                  <th className="px-4 py-2.5">Hourly Rate</th>
+                  <th className="px-4 py-2.5">52 Weeks (PAYE)</th>
+                  <th className="px-4 py-2.5">46 Weeks (Contractor)</th>
+                  <th className="px-4 py-2.5">Monthly Gross (52w)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-stone-200">
+                {UK_WORKED_ROWS.map((r) => (
+                  <tr key={r.rate}>
+                    <td className="px-4 py-2.5 font-semibold text-slate-900">{r.rate}</td>
+                    <td className="px-4 py-2.5">{r.fullYear}</td>
+                    <td className="px-4 py-2.5 text-emerald-800 font-medium">{r.contractor}</td>
+                    <td className="px-4 py-2.5">{r.monthly}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-slate-500">
+            Note: All figures above are <strong>gross pre-tax earnings</strong>. Freelancers must
+            subtract business expenses, self-employment taxes, and unpaid holidays to compare
+            against an employee salary.
           </p>
         </>
       }
@@ -46,6 +139,16 @@ export default function HourlyToSalaryPage() {
           question: "How much is £40 an hour annually in the UK?",
           answer:
             "At 37.5 hours per week for 52 weeks, £40/hour is £78,000 per year before tax. At 46 working weeks as a contractor, it is £69,000 per year.",
+        },
+        {
+          question: "How do I convert a UK contractor day rate to an annual gross figure?",
+          answer:
+            "Multiply your day rate by your expected billable days—typically 220 to 235 days per year after bank holidays, annual leave, sick days, and gaps between contracts. A £500/day rate × 225 days equals £112,500 gross.",
+        },
+        {
+          question: "Does this converter include US or UK taxes?",
+          answer:
+            "No—this tool converts gross pre-tax pay across hourly, daily, weekly, bi-weekly, monthly, and annual schedules. Run your converted figure through our US 1099 or UK Self-Employed tax calculators to estimate net take-home pay.",
         },
       ]}
     >

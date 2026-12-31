@@ -21,7 +21,7 @@ export async function generateMetadata({
   const guide = getGuideBySlug(slug);
   if (!guide) return { title: "Guide Not Found" };
   return {
-    title: guide.title,
+    title: guide.metaTitle,
     description: guide.description,
     alternates: { canonical: `/guides/${guide.slug}` },
     openGraph: {
@@ -33,12 +33,15 @@ export async function generateMetadata({
   };
 }
 
-function estimateReadMinutes(sections: Array<{ paragraphs: string[]; bullets?: string[] }>): number {
-  const words = sections.reduce((sum, s) => {
+function countGuideWords(sections: Array<{ paragraphs: string[]; bullets?: string[] }>): number {
+  return sections.reduce((sum, s) => {
     const pWords = s.paragraphs.join(" ").split(/\s+/).filter(Boolean).length;
     const bWords = (s.bullets ?? []).join(" ").split(/\s+/).filter(Boolean).length;
     return sum + pWords + bWords;
   }, 0);
+}
+
+function estimateReadMinutes(words: number): number {
   return Math.max(2, Math.ceil(words / 200));
 }
 
@@ -52,7 +55,11 @@ export default async function GuideDetailPage({
   if (!guide) notFound();
 
   const pageUrl = canonicalUrl(`/guides/${guide.slug}`);
-  const readMinutes = estimateReadMinutes(guide.sections);
+  const wordCount = countGuideWords(guide.sections);
+  const readMinutes = estimateReadMinutes(wordCount);
+  const relatedGuides = guide.relatedGuideSlugs
+    .map((s) => getGuideBySlug(s))
+    .filter((g): g is NonNullable<typeof g> => Boolean(g));
 
   const officialSources =
     guide.region === "us"
@@ -95,8 +102,15 @@ export default async function GuideDetailPage({
       headline: guide.title,
       description: guide.description,
       url: pageUrl,
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": pageUrl,
+      },
+      inLanguage: "en",
+      wordCount,
+      datePublished: guide.datePublished,
       dateModified: SITE_CONFIG.lastReviewed,
-      datePublished: SITE_CONFIG.lastReviewed,
+      citation: officialSources.map((s) => s.href),
       author: {
         "@type": "Organization",
         name: SITE_CONFIG.editorialTeam,
@@ -227,6 +241,30 @@ export default async function GuideDetailPage({
           </p>
         </section>
       </article>
+
+      {relatedGuides.length > 0 && (
+        <section className="mt-8 rounded-2xl border border-stone-200/90 bg-white p-6 shadow-xs">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-[#0B132B]">
+            Related US &amp; UK Guides
+          </h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            {relatedGuides.map((rel) => (
+              <Link
+                key={rel.slug}
+                href={`/guides/${rel.slug}`}
+                className="group rounded-xl border border-stone-200 bg-[#FAF9F6] p-4 transition hover:border-emerald-400 hover:bg-emerald-50/50"
+              >
+                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+                  {rel.badge}
+                </span>
+                <p className="mt-1 text-xs font-bold leading-snug text-[#0B132B] group-hover:text-emerald-800">
+                  {rel.metaTitle}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className="mt-8">
         <AffiliateCard region={guide.region} />

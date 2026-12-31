@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test:tax": "node scripts/test-tax-engine.mjs",
     "test:security": "node scripts/test-security.mjs",
+    "test:seo": "node scripts/test-seo.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs"
   },
   "dependencies": {

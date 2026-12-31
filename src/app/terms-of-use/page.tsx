@@ -5,7 +5,7 @@ import { SITE_CONFIG } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Terms of Use",
   description:
-    "Terms of Use governing access to SoleSum financial calculators, invoice tools, and educational tax guides.",
+    "Terms of Use governing access to SoleSum's free US 1099 and UK sole trader tax calculators, freelance rate estimators, invoice tools, and guides.",
   alternates: { canonical: "/terms-of-use" },
 };
 

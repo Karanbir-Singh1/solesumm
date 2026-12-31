@@ -48,6 +48,9 @@ jobs:
       - name: Security regression & static hygiene tests
         run: npm run test:security
 
+      - name: SEO metadata & sitemap integrity tests
+        run: npm run test:seo
+
       - name: Production build check
         run: npm run build
 

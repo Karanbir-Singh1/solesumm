@@ -5,9 +5,9 @@ import { Us1099TaxCalculator } from "@/components/calculators/Us1099TaxCalculato
 import { US_STATE_TAX_PROFILES } from "@/lib/seo-pages";
 
 export const metadata: Metadata = {
-  title: "US 1099 & Self-Employed Tax Calculator (2025 & 2026 Quarterly Estimated Tax)",
+  title: "US 1099 & Self-Employed Tax Calculator (2025 & 2026)",
   description:
-    "Free 2025 & 2026 freelance & 1099 self-employment tax calculator. Estimate 15.3% SE tax, federal income tax, 20% QBI deduction, state tax, and IRS Form 1040-ES quarterly payments.",
+    "Free 2025 & 2026 US 1099 self-employment tax calculator. Estimate 15.3% SE tax, federal tax, 20% QBI, state tax & IRS Form 1040-ES quarterly payments.",
   alternates: { canonical: "/tools/us-1099-tax-calculator" },
 };
 
@@ -20,6 +20,28 @@ export default function Us1099TaxCalculatorPage() {
       badge="United States (IRS 1099)"
       adSlotPrefix="us-1099"
       canonicalPath="/tools/us-1099-tax-calculator"
+      relatedLinks={[
+        {
+          href: "/guides/us-1099-quarterly-taxes",
+          label: "US 1099 Quarterly Taxes Guide",
+          description: "Deadlines, safe harbor rules & how much to transfer per invoice.",
+        },
+        {
+          href: "/guides/us-llc-vs-sole-proprietorship",
+          label: "LLC vs. Sole Proprietorship Guide",
+          description: "Understand Schedule C taxes, liability & when S-Corp makes sense.",
+        },
+        {
+          href: "/guides/w9-vs-1099-nec-explained",
+          label: "W-9 vs. 1099-NEC Explained",
+          description: "Avoid double-counting 1099-K income and protect your SSN.",
+        },
+        {
+          href: "/tools/employee-vs-freelancer",
+          label: "1099 vs. W-2 Take-Home Calculator",
+          description: "Compare a W-2 salary and benefits against a 1099 contract rate.",
+        },
+      ]}
       sources={[
         {
           label: "IRS Self-Employed Individuals Tax Center (Schedule SE & Form 1040-ES)",

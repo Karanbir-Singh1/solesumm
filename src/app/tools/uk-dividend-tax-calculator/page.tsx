@@ -4,9 +4,9 @@ import { ToolLayout } from "@/components/ToolLayout";
 import { UkDividendTaxCalculator } from "@/components/calculators/UkDividendTaxCalculator";
 
 export const metadata: Metadata = {
-  title: "UK Dividend Tax Calculator (2025/26 & 2026/27) – Salary & Dividend Breakdown",
+  title: "UK Dividend Tax Calculator (2025/26 & 2026/27)",
   description:
-    "Free UK dividend tax calculator for 2025/26 and 2026/27. Calculate HMRC dividend tax across Basic (10.75%), Higher (35.75%), and Additional (39.35%) bands alongside director salary.",
+    "Free UK dividend tax calculator for 2025/26 & 2026/27. Model HMRC Basic (10.75%), Higher (35.75%) & Additional (39.35%) rates plus director salary.",
   alternates: { canonical: "/tools/uk-dividend-tax-calculator" },
 };
 
@@ -19,6 +19,28 @@ export default function UkDividendTaxCalculatorPage() {
       badge="United Kingdom (2025/26 & 2026/27)"
       adSlotPrefix="uk-div"
       canonicalPath="/tools/uk-dividend-tax-calculator"
+      relatedLinks={[
+        {
+          href: "/tools/uk-sole-trader-vs-ltd",
+          label: "Sole Trader vs. Limited Company",
+          description: "See whether a Ltd salary + dividend split beats sole trader tax.",
+        },
+        {
+          href: "/tools/uk-self-assessment-calculator",
+          label: "UK Self-Employed Tax Calculator",
+          description: "Estimate Income Tax, Class 4 NI & HMRC Payments on Account.",
+        },
+        {
+          href: "/guides/uk-sole-trader-vs-limited-company",
+          label: "Sole Trader vs. Ltd Guide",
+          description: "Understand Corporation Tax, accountancy fees & profit retention.",
+        },
+        {
+          href: "/tools/uk-vat-calculator",
+          label: "UK VAT Calculator",
+          description: "Add or reverse-calculate 20% standard or 5% reduced UK VAT.",
+        },
+      ]}
       sources={[
         {
           label: "GOV.UK Tax on Dividends (Rates & £500 Allowance)",

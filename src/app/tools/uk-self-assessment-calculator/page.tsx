@@ -5,9 +5,9 @@ import { UkSelfAssessmentCalculator } from "@/components/calculators/UkSelfAsses
 import { UK_INCOME_PROFILES } from "@/lib/seo-pages";
 
 export const metadata: Metadata = {
-  title: "UK Self-Employed Tax Calculator (2025/26 & 2026/27) – Sole Trader Income Tax & NI",
+  title: "UK Self-Employed & Sole Trader Tax Calculator 2026/27",
   description:
-    "Free UK self-employed & sole trader tax calculator for 2025/26 & 2026/27. Calculate HMRC Self-Assessment Income Tax, Class 4 National Insurance, Personal Allowance taper, Student Loans, and Payments on Account.",
+    "Free 2025/26 & 2026/27 UK self-employed tax calculator. Model HMRC Income Tax (rUK & Scotland), Class 4 NI, Student Loans & Payments on Account.",
   alternates: { canonical: "/tools/uk-self-assessment-calculator" },
 };
 
@@ -20,6 +20,28 @@ export default function UkSelfAssessmentCalculatorPage() {
       badge="United Kingdom (HMRC)"
       adSlotPrefix="uk-sa"
       canonicalPath="/tools/uk-self-assessment-calculator"
+      relatedLinks={[
+        {
+          href: "/tools/uk-sole-trader-vs-ltd",
+          label: "Sole Trader vs. Limited Company",
+          description: "Compare Corporation Tax, salary & dividends against sole trader tax.",
+        },
+        {
+          href: "/tools/uk-dividend-tax-calculator",
+          label: "UK Dividend Tax Calculator",
+          description: "Model 2025/26 & 2026/27 dividend rates across every tax band.",
+        },
+        {
+          href: "/guides/how-to-register-uk-sole-trader",
+          label: "How to Register as a Sole Trader",
+          description: "Step-by-step HMRC registration, UTR timeline & key deadlines.",
+        },
+        {
+          href: "/guides/uk-making-tax-digital-mtd-guide",
+          label: "Making Tax Digital (MTD) Guide",
+          description: "Prepare for £50k (April 2026) and £30k (April 2027) quarterly updates.",
+        },
+      ]}
       sources={[
         {
           label: "GOV.UK Income Tax Rates & Personal Allowances",
