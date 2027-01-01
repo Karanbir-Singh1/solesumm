@@ -5,9 +5,9 @@ import { Us1099TaxCalculator } from "@/components/calculators/Us1099TaxCalculato
 import { US_STATE_TAX_PROFILES } from "@/lib/seo-pages";
 
 export const metadata: Metadata = {
-  title: "US 1099 & Self-Employed Tax Calculator (2025 & 2026)",
+  title: "1099 Tax Calculator (2026) — Federal, State & SE",
   description:
-    "Free 2025 & 2026 US 1099 self-employment tax calculator. Estimate 15.3% SE tax, federal tax, 20% QBI, state tax & IRS Form 1040-ES quarterly payments.",
+    "Free 2026 IRS 1099 tax & withholding calculator with deductions. Estimate 15.3% SE tax, federal & state income tax, QBI, and quarterly taxes owed instantly.",
   alternates: { canonical: "/tools/us-1099-tax-calculator" },
 };
 
@@ -82,6 +82,16 @@ export default function Us1099TaxCalculatorPage() {
             </li>
           </ul>
           <h3 className="text-base font-bold text-slate-900">
+            1099 Tax Withholding &amp; Deductions
+          </h3>
+          <p className="text-sm leading-relaxed text-slate-600">
+            To calculate your own 1099 tax withholding and total taxes owed, start with gross
+            1099-NEC income and subtract eligible Schedule C business deductions (software, home
+            office, mileage, and equipment) to find net profit. Next, apply the 15.3% SE tax to
+            92.35% of net profit, deduct half of that SE tax from AGI, and calculate federal and
+            state income tax—our calculator supports both 2025 and 2026 IRS tax years.
+          </p>
+          <h3 className="text-base font-bold text-slate-900">
             When Do You Need to Pay Quarterly Taxes?
           </h3>
           <p className="text-sm leading-relaxed text-slate-600">
@@ -106,6 +116,16 @@ export default function Us1099TaxCalculatorPage() {
           question: "How much should a 1099 freelancer save for taxes?",
           answer:
             "Most US freelancers set aside 25% to 30% of every invoice into a dedicated high-yield savings account, or up to 35% in high-tax states like California or New York.",
+        },
+        {
+          question: "How do I calculate 1099 tax withholding and deductions?",
+          answer:
+            "Subtract allowable Schedule C business expenses from gross 1099 income to get net profit. You owe 15.3% SE tax on 92.35% of net profit plus federal and state income tax after deducting half of SE tax, the standard deduction, and any eligible 20% QBI deduction. Enter your gross income and expenses above to estimate both 2025 and 2026 taxes owed.",
+        },
+        {
+          question: "When are 2026 IRS 1099 quarterly taxes due?",
+          answer:
+            "For tax year 2026, IRS Form 1040-ES estimated payments are due on April 15, 2026 (Q1), June 15, 2026 (Q2), September 15, 2026 (Q3), and January 15, 2027 (Q4).",
         },
         {
           question: "Does this calculator include S-Corp savings?",

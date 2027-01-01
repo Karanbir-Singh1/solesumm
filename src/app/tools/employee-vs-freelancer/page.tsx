@@ -5,7 +5,7 @@ import { EmployeeVsFreelancerCalculator } from "@/components/calculators/Employe
 export const metadata: Metadata = {
   title: "1099 vs. W-2 & Employee vs. Freelancer Calculator",
   description:
-    "Compare a full-time US W-2 or UK PAYE salary (with PTO, 401k/pension & benefits) against a 1099 freelance or contractor rate to find your break-even.",
+    "Free 1099 vs. W-2 & PAYE calculator. Compare employee salary (PTO, 401k/pension & health benefits) against a freelance rate to find your true break-even.",
   alternates: { canonical: "/tools/employee-vs-freelancer" },
 };
 

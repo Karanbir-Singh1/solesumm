@@ -3,13 +3,15 @@ import { ToolLayout } from "@/components/ToolLayout";
 import { HourlyToSalaryCalculator } from "@/components/calculators/HourlyToSalaryCalculator";
 
 export const metadata: Metadata = {
-  title: "Hourly to Salary & Day Rate Converter (US & UK)",
+  title: "Hourly to Salary Calculator & Converter (US & UK)",
   description:
-    "Convert any hourly rate to annual salary—or salary to hourly, daily, weekly, and monthly pay—in USD ($) or GBP (£) with custom working weeks.",
+    "Free online hourly-to-salary calculator & converter in USD ($) or GBP (£). Turn hourly wages (e.g., 40 hrs/week) into daily, monthly & annual pay instantly.",
   alternates: { canonical: "/tools/hourly-to-salary-calculator" },
 };
 
 const WORKED_ROWS = [
+  { rate: "$20/hr", fullYear: "$41,600", freelance: "$38,400", monthly: "$3,467" },
+  { rate: "$25/hr", fullYear: "$52,000", freelance: "$48,000", monthly: "$4,333" },
   { rate: "$35/hr", fullYear: "$72,800", freelance: "$67,200", monthly: "$6,067" },
   { rate: "$50/hr", fullYear: "$104,000", freelance: "$96,000", monthly: "$8,667" },
   { rate: "$75/hr", fullYear: "$156,000", freelance: "$144,000", monthly: "$13,000" },
@@ -17,6 +19,9 @@ const WORKED_ROWS = [
 ];
 
 const UK_WORKED_ROWS = [
+  { rate: "£15/hr", fullYear: "£29,250", contractor: "£25,875", monthly: "£2,438" },
+  { rate: "£17/hr", fullYear: "£33,150", contractor: "£29,325", monthly: "£2,763" },
+  { rate: "£20/hr", fullYear: "£39,000", contractor: "£34,500", monthly: "£3,250" },
   { rate: "£30/hr", fullYear: "£58,500", contractor: "£51,750", monthly: "£4,875" },
   { rate: "£45/hr", fullYear: "£87,750", contractor: "£77,625", monthly: "£7,313" },
   { rate: "£60/hr", fullYear: "£117,000", contractor: "£103,500", monthly: "£9,750" },
@@ -134,6 +139,11 @@ export default function HourlyToSalaryPage() {
           question: "How much is $50 an hour annually?",
           answer:
             "At 40 hours per week for 52 weeks, $50/hour is $104,000 per year before taxes. At 48 working weeks (unpaid time off), it is $96,000 per year.",
+        },
+        {
+          question: "How much is £17 an hour for 40 hours a week?",
+          answer:
+            "At 40 hours per week for 52 weeks, £17/hour equals £35,360 per year gross (£680/week or £2,947/month before tax). On a standard UK 37.5-hour week, £17/hour equals £33,150 per year gross.",
         },
         {
           question: "How much is £40 an hour annually in the UK?",

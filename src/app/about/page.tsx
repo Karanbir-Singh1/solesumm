@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About SoleSum",
+  title: "About Us",
   description:
     "Learn how SoleSum builds free, verified, privacy-first tax, rate, and invoicing calculators for US 1099 contractors and UK sole traders.",
   alternates: { canonical: "/about" },

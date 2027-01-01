@@ -79,7 +79,7 @@ export default function HomePage() {
                 Know your real rates, taxes, and take-home pay in seconds.
               </h1>
               <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-600">
-                Free, privacy-first financial calculators and plain-English playbooks built
+                Free online financial calculators and plain-English playbooks built
                 specifically for US 1099 contractors and UK sole traders.
               </p>
 

@@ -8,6 +8,7 @@
 
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import path from "node:path";
 import { SITE_CONFIG, TOOLS, canonicalUrl } from "../src/lib/site.ts";
 import { US_STATE_TAX_PROFILES, UK_INCOME_PROFILES } from "../src/lib/seo-pages.ts";
 import { GUIDES } from "../src/lib/guides.ts";
@@ -81,7 +82,7 @@ test("UK income profiles have unique slugs, increasing profits, and bounded meta
   }
 });
 
-test("All 10 guides have unique metaTitle (<=55), description (120-165), >=400 words & valid internal links", () => {
+test("All 10 guides have unique metaTitle (<=50), description (120-165), >=400 words & valid internal links", () => {
   const validToolPaths = new Set(TOOLS.map((t) => `/tools/${t.slug}`));
   const validGuideSlugs = new Set(GUIDES.map((g) => g.slug));
 
@@ -92,8 +93,8 @@ test("All 10 guides have unique metaTitle (<=55), description (120-165), >=400 w
 
   for (const g of GUIDES) {
     assert.ok(
-      g.metaTitle.length <= 55,
-      `Guide metaTitle too long (${g.metaTitle.length}): ${g.metaTitle}`
+      g.metaTitle.length <= 50,
+      `Guide metaTitle too long (${g.metaTitle.length}, rendered ${g.metaTitle.length + 10}): ${g.metaTitle}`
     );
     assert.ok(
       g.description.length >= 115 && g.description.length <= 165,
@@ -131,6 +132,46 @@ test("Sitemap and content metadata use genuine per-route ISO lastModified dates"
     !sitemapSource.includes("SITE_CONFIG.lastReviewed"),
     "sitemap.ts must not blanket-assign SITE_CONFIG.lastReviewed to routes"
   );
+});
+
+test("Every rendered page <title> stays <= 60 chars with no brand duplication", () => {
+  const brandSuffix = ` | ${SITE_CONFIG.name}`;
+  const homeTitle = `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`;
+  assert.ok(homeTitle.length <= 60, `Homepage title too long (${homeTitle.length}): ${homeTitle}`);
+
+  function walkPages(dir) {
+    const out = [];
+    for (const entry of fs.readdirSync(dir)) {
+      const full = path.join(dir, entry);
+      if (fs.statSync(full).isDirectory()) out.push(...walkPages(full));
+      else if (entry === "page.tsx") out.push(full);
+    }
+    return out;
+  }
+
+  for (const file of walkPages(path.join("src", "app"))) {
+    const src = fs.readFileSync(file, "utf8");
+    const match = src.match(/export const metadata[\s\S]*?title:\s*"([^"]+)"/);
+    if (match) {
+      const pageTitle = match[1];
+      const rendered = `${pageTitle}${brandSuffix}`;
+      assert.ok(rendered.length <= 60, `Title too long (${rendered.length}) in ${file}: ${rendered}`);
+      assert.ok(
+        !pageTitle.includes(SITE_CONFIG.name),
+        `Duplicate brand name "${SITE_CONFIG.name}" in ${file} title: ${pageTitle}`
+      );
+    }
+  }
+
+  for (const s of US_STATE_TAX_PROFILES) {
+    const rendered = `${s.name} 1099 Tax Calculator (${s.abbr} 2026)${brandSuffix}`;
+    assert.ok(rendered.length <= 60, `US state title too long (${rendered.length}): ${rendered}`);
+  }
+
+  for (const p of UK_INCOME_PROFILES) {
+    const rendered = `Self-Employed Tax on ${p.label} (UK 2026/27)${brandSuffix}`;
+    assert.ok(rendered.length <= 60, `UK income title too long (${rendered.length}): ${rendered}`);
+  }
 });
 
 console.log(`\nAll ${passed} SEO integrity tests passed.`);

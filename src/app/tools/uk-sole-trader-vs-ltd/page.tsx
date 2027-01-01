@@ -3,9 +3,9 @@ import { ToolLayout } from "@/components/ToolLayout";
 import { UkSoleTraderVsLtdCalculator } from "@/components/calculators/UkSoleTraderVsLtdCalculator";
 
 export const metadata: Metadata = {
-  title: "UK Sole Trader vs. Limited Company Calculator 2026/27",
+  title: "Sole Trader vs Ltd Company Calculator (UK 2026/27)",
   description:
-    "Compare 2025/26 & 2026/27 UK Sole Trader Income Tax & Class 4 NI against Limited Company Corporation Tax, director salary, dividend tax & fees.",
+    "Free UK sole trader vs limited company (Ltd) calculator for 2026/27. Compare Income Tax & Class 4 NI against Corporation Tax, director salary & dividends.",
   alternates: { canonical: "/tools/uk-sole-trader-vs-ltd" },
 };
 
@@ -83,6 +83,11 @@ export default function UkSoleTraderVsLtdPage() {
           question: "At what profit should I switch from Sole Trader to Limited Company?",
           answer:
             "Many UK accountants recommend reviewing incorporation once annual profit consistently exceeds £50,000–£60,000, or earlier if you need limited liability protection or enterprise B2B contracts.",
+        },
+        {
+          question: "Is a Limited Company or Sole Trader better in 2026/27?",
+          answer:
+            "Because UK dividend tax rose by 2 percentage points in 2026/27 (to 10.75% Basic Rate and 35.75% Higher Rate), sole traders often take home roughly the same or more below £50,000 profit once extra Ltd accountancy fees are counted. Above £50,000–£60,000, a Limited Company can still win if you retain profits or make employer pension contributions.",
         },
         {
           question: "Does this calculator assume all profits are withdrawn?",

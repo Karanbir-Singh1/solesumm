@@ -4,7 +4,7 @@ import { Mail, ShieldCheck } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact SoleSum",
+  title: "Contact Us",
   description:
     "Contact the SoleSum editorial team to report US or UK tax threshold updates, suggest a new freelancer calculator, or inquire about partnerships.",
   alternates: { canonical: "/contact" },

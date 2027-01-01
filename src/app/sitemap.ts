@@ -11,10 +11,10 @@ const STATIC_ROUTE_DATES: Array<{
   lastModified: string;
   priority: number;
 }> = [
-  { path: "", lastModified: "2026-12-31", priority: 1 },
+  { path: "", lastModified: "2027-01-01", priority: 1 },
   { path: "/guides", lastModified: "2026-12-29", priority: 0.85 },
-  { path: "/about", lastModified: "2026-12-31", priority: 0.6 },
-  { path: "/contact", lastModified: "2026-12-31", priority: 0.6 },
+  { path: "/about", lastModified: "2027-01-01", priority: 0.6 },
+  { path: "/contact", lastModified: "2027-01-01", priority: 0.6 },
   { path: "/editorial-policy", lastModified: "2026-12-31", priority: 0.6 },
   { path: "/privacy-policy", lastModified: "2026-12-29", priority: 0.6 },
   { path: "/cookie-policy", lastModified: "2026-12-31", priority: 0.6 },

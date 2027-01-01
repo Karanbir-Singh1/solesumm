@@ -25,14 +25,14 @@ export interface Guide {
 export const GUIDES: Guide[] = [
   {
     slug: "us-1099-quarterly-taxes",
-    metaTitle: "US 1099 Quarterly Taxes Guide (2026 Deadlines)",
+    metaTitle: "1099 Quarterly Taxes: 2026 Due Dates & Payments",
     title: "US 1099 Quarterly Taxes: Deadlines, Safe Harbor & How Much to Save",
     description:
-      "Practical 2026 guide for US freelancers and 1099 contractors covering IRS Form 1040-ES quarterly due dates, safe harbor rules, and tax savings targets.",
+      "When are 1099 quarterly taxes due in 2026? See all 4 IRS Form 1040-ES due dates (Apr 15, Jun 15, Sep 15, Jan 15), safe harbor rules & how much to set aside.",
     region: "us",
     badge: "US Tax Guide",
     datePublished: "2026-12-20",
-    lastModified: "2026-12-31",
+    lastModified: "2027-01-01",
     readTime: "6 min read",
     relatedToolHref: "/tools/us-1099-tax-calculator",
     relatedToolLabel: "Open US 1099 Tax Calculator",
@@ -501,14 +501,14 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "us-llc-vs-sole-proprietorship",
-    metaTitle: "US Single-Member LLC vs. Sole Proprietorship (2026)",
+    metaTitle: "Single-Member LLC vs. Sole Proprietorship (2026)",
     title: "US Single-Member LLC vs. Sole Proprietorship: Taxes, Costs & Liability",
     description:
       "Does a US single-member LLC save taxes? Compare LLC costs, liability protection, Schedule C taxation, state fees & when S-Corp election pays off.",
     region: "us",
     badge: "US Business Structure",
     datePublished: "2026-12-20",
-    lastModified: "2026-12-31",
+    lastModified: "2027-01-01",
     readTime: "6 min read",
     relatedToolHref: "/tools/us-1099-tax-calculator",
     relatedToolLabel: "Estimate Your 1099 Taxes",
@@ -560,14 +560,14 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "uk-vat-registration-threshold-guide",
-    metaTitle: "UK VAT Threshold Guide (£90,000 & Flat Rate Scheme)",
+    metaTitle: "UK VAT Threshold for Freelancers (£90,000 Rule)",
     title: "UK VAT Registration for Freelancers: The £90,000 Threshold & Flat Rate Scheme",
     description:
-      "Learn when UK sole traders must register for VAT, how the rolling 12-month £90,000 rule works, Flat Rate Scheme basics & B2B vs. B2C impacts.",
+      "What is the UK VAT threshold for self-employed freelancers? Learn the £90,000 rolling 12-month rule, voluntary registration, Flat Rate Scheme & B2B VAT.",
     region: "uk",
     badge: "UK VAT Guide",
     datePublished: "2026-12-20",
-    lastModified: "2026-12-31",
+    lastModified: "2027-01-01",
     readTime: "6 min read",
     relatedToolHref: "/tools/uk-vat-calculator",
     relatedToolLabel: "Open UK VAT Calculator",

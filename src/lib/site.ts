@@ -28,13 +28,13 @@ export interface AffiliateOffer {
 
 export const SITE_CONFIG = {
   name: "SoleSum",
-  tagline: "Tax, Rate & Money Calculators for US & UK Freelancers",
+  tagline: "Free US & UK Freelancer Tax & Rate Calculators",
   description:
-    "Free, privacy-first tax estimators, freelance rate calculators, invoice generator, and verified guides built for US 1099 contractors and UK sole traders.",
+    "Free online financial calculators for US 1099 contractors & UK sole traders: 1099 tax, Self-Assessment, hourly-to-salary, freelance rates & PDF invoices.",
   url: "https://www.solesum.com",
   email: "hello@solesum.com",
   editorialTeam: "SoleSum Editorial Team",
-  lastReviewed: "2026-12-31",
+  lastReviewed: "2027-01-01",
   // Advertising stays disabled until Google AdSense is formally approved.
   adsEnabled: false,
   adsensePublisherId: "",
@@ -50,7 +50,7 @@ export const TOOLS: ToolMeta[] = [
     region: "both",
     badge: "US & UK",
     category: "Pricing",
-    lastModified: "2026-12-31",
+    lastModified: "2027-01-01",
   },
   {
     slug: "us-1099-tax-calculator",
@@ -61,7 +61,7 @@ export const TOOLS: ToolMeta[] = [
     region: "us",
     badge: "US Only",
     category: "Tax",
-    lastModified: "2026-12-31",
+    lastModified: "2027-01-01",
   },
   {
     slug: "uk-self-assessment-calculator",
@@ -72,7 +72,7 @@ export const TOOLS: ToolMeta[] = [
     region: "uk",
     badge: "UK Only",
     category: "Tax",
-    lastModified: "2026-12-31",
+    lastModified: "2027-01-01",
   },
   {
     slug: "employee-vs-freelancer",
@@ -83,7 +83,7 @@ export const TOOLS: ToolMeta[] = [
     region: "both",
     badge: "US & UK",
     category: "Comparison",
-    lastModified: "2026-12-31",
+    lastModified: "2027-01-01",
   },
   {
     slug: "invoice-generator",
@@ -116,7 +116,7 @@ export const TOOLS: ToolMeta[] = [
     region: "both",
     badge: "US & UK",
     category: "Pricing",
-    lastModified: "2026-12-31",
+    lastModified: "2027-01-01",
   },
   {
     slug: "uk-sole-trader-vs-ltd",
@@ -127,7 +127,7 @@ export const TOOLS: ToolMeta[] = [
     region: "uk",
     badge: "UK Only",
     category: "Comparison",
-    lastModified: "2026-12-31",
+    lastModified: "2027-01-01",
   },
   {
     slug: "uk-dividend-tax-calculator",
