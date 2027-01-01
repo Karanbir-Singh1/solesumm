@@ -1,0 +1,21 @@
+{
+  "name": "SoleSum",
+  "short_name": "SoleSum",
+  "description": "Free US & UK freelancer tax, rate, and invoicing calculators.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F6",
+  "theme_color": "#12192C",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

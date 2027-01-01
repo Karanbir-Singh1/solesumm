@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Diagonal-topped bar cluster on upper-right, clipped cleanly away from the white S curve -->
+    <clipPath id="bars-tr">
+      <rect x="296" y="182" width="26" height="90" rx="2"/>
+      <rect x="334" y="146" width="26" height="140" rx="2"/>
+      <rect x="372" y="110" width="26" height="190" rx="2"/>
+    </clipPath>
+    <!-- Matching ascending bars on lower-left -->
+    <clipPath id="bars-bl">
+      <rect x="114" y="256" width="26" height="140" rx="2"/>
+      <rect x="152" y="220" width="26" height="160" rx="2"/>
+      <rect x="190" y="220" width="26" height="140" rx="2"/>
+    </clipPath>
+    <!-- Top-right diagonal bevel mask so top edges step cleanly along a 45° slope -->
+    <clipPath id="bevel-tr">
+      <polygon points="294,200 400,98 400,268 352,246 294,230"/>
+    </clipPath>
+    <clipPath id="bevel-bl">
+      <polygon points="112,312 218,282 218,320 112,414"/>
+    </clipPath>
+  </defs>
+
+  <!-- Official SoleSum dark navy rounded-square badge -->
+  <rect width="512" height="512" rx="112" fill="#12192C"/>
+
+  <!-- Ascending emerald growth bars (upper-right) -->
+  <g clip-path="url(#bevel-tr)">
+    <g clip-path="url(#bars-tr)">
+      <path d="M294,98 L400,98 L400,310 L294,310 Z" fill="#09946A"/>
+    </g>
+  </g>
+
+  <!-- Ascending emerald growth bars (lower-left) -->
+  <g clip-path="url(#bevel-bl)">
+    <g clip-path="url(#bars-bl)">
+      <path d="M112,210 L218,210 L218,414 L112,414 Z" fill="#09946A"/>
+    </g>
+  </g>
+
+  <!-- Bold geometric white "S" symbol (180° rotational symmetry) -->
+  <path
+    d="M207,86 H392 L344,134 H207 A49,49 0 0 0 207,232 H305 A97,97 0 0 1 305,426 H120 L168,378 H305 A49,49 0 0 0 305,280 H207 A97,97 0 0 1 207,86 Z"
+    fill="#FFFFFF"
+  />
+
+  <!-- Emerald green "+" (Sum) cross at the exact center -->
+  <rect x="198" y="232" width="116" height="48" fill="#09946A"/>
+  <rect x="232" y="196" width="48" height="120" fill="#09946A"/>
+</svg>

@@ -174,4 +174,38 @@ test("Every rendered page <title> stays <= 60 chars with no brand duplication", 
   }
 });
 
+test("Favicon suite, web manifest, and root layout icon configuration are valid with no legacy conflicts", () => {
+  const requiredPublicAssets = [
+    "favicon.ico",
+    "favicon.svg",
+    "favicon-48x48.png",
+    "favicon-96x96.png",
+    "apple-touch-icon.png",
+    "android-chrome-192x192.png",
+    "android-chrome-512x512.png",
+    "site.webmanifest",
+  ];
+  for (const file of requiredPublicAssets) {
+    const full = path.join("public", file);
+    assert.ok(fs.existsSync(full), `Missing favicon asset: ${full}`);
+    assert.ok(fs.statSync(full).size > 0, `Empty favicon asset: ${full}`);
+  }
+
+  for (const legacy of ["src/app/favicon.ico", "src/app/icon.svg"]) {
+    assert.ok(!fs.existsSync(legacy), `Conflicting legacy icon file must be removed: ${legacy}`);
+  }
+
+  const layoutSrc = fs.readFileSync(path.join("src", "app", "layout.tsx"), "utf8");
+  for (const expected of [
+    "/favicon.ico",
+    "/favicon.svg",
+    "/favicon-48x48.png",
+    "/favicon-96x96.png",
+    "/apple-touch-icon.png",
+    "/site.webmanifest",
+  ]) {
+    assert.ok(layoutSrc.includes(expected), `Missing ${expected} reference in src/app/layout.tsx`);
+  }
+});
+
 console.log(`\nAll ${passed} SEO integrity tests passed.`);
