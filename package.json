@@ -2,11 +2,16 @@
   "name": "solesumm",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "typegen": "next typegen",
+    "typecheck": "next typegen && tsc --noEmit",
     "test:tax": "node scripts/test-tax-engine.mjs",
     "test:security": "node scripts/test-security.mjs",
     "test:seo": "node scripts/test-seo.mjs",
