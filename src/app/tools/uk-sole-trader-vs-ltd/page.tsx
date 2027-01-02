@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { ToolLayout } from "@/components/ToolLayout";
 import { UkSoleTraderVsLtdCalculator } from "@/components/calculators/UkSoleTraderVsLtdCalculator";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Sole Trader vs Ltd Company Calculator (UK 2026/27)",
   description:
     "Free UK sole trader vs limited company (Ltd) calculator for 2026/27. Compare Income Tax & Class 4 NI against Corporation Tax, director salary & dividends.",
-  alternates: { canonical: "/tools/uk-sole-trader-vs-ltd" },
-};
+  path: "/tools/uk-sole-trader-vs-ltd",
+});
 
 export default function UkSoleTraderVsLtdPage() {
   return (

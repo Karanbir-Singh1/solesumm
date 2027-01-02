@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { ToolLayout } from "@/components/ToolLayout";
 import { UkVatCalculator } from "@/components/calculators/UkVatCalculator";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "UK VAT Calculator — Add or Remove 20% VAT",
   description:
     "Free UK VAT calculator for freelancers and sole traders. Instantly add or reverse-calculate 20% standard, 5% reduced, or custom VAT on UK quotes.",
-  alternates: { canonical: "/tools/uk-vat-calculator" },
-};
+  path: "/tools/uk-vat-calculator",
+});
 
 const VAT_EXAMPLES = [
   { net: "£500.00", vat: "£100.00", gross: "£600.00" },

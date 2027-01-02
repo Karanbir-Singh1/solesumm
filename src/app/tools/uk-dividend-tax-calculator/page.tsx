@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ToolLayout } from "@/components/ToolLayout";
 import { UkDividendTaxCalculator } from "@/components/calculators/UkDividendTaxCalculator";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "UK Dividend Tax Calculator (2025/26 & 2026/27)",
   description:
     "Free UK dividend tax calculator for 2025/26 & 2026/27. Model HMRC Basic (10.75%), Higher (35.75%) & Additional (39.35%) rates plus director salary.",
-  alternates: { canonical: "/tools/uk-dividend-tax-calculator" },
-};
+  path: "/tools/uk-dividend-tax-calculator",
+});
 
 export default function UkDividendTaxCalculatorPage() {
   return (

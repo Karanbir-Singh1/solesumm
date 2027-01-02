@@ -240,4 +240,54 @@ test("UK Personal Pension relief-at-source deducts 80% net cash outlay from take
   assert.ok(Math.abs(res.takeHomePay - (50000 - 4000 - res.totalBill)) < 0.01);
 });
 
+test("US 2025 standard deductions reflect P.L. 119-21 (OBBBA)", () => {
+  const single = calculateUs1099Tax({
+    grossIncome: 80000,
+    expenses: 0,
+    filingStatus: "single",
+    taxYear: "2025",
+    stateCode: "TX",
+    includeQbi: true,
+  });
+  const married = calculateUs1099Tax({
+    grossIncome: 80000,
+    expenses: 0,
+    filingStatus: "married",
+    taxYear: "2025",
+    stateCode: "TX",
+    includeQbi: true,
+  });
+  const hoh = calculateUs1099Tax({
+    grossIncome: 80000,
+    expenses: 0,
+    filingStatus: "hoh",
+    taxYear: "2025",
+    stateCode: "TX",
+    includeQbi: true,
+  });
+  assert.equal(single.standardDeduction, 15750);
+  assert.equal(married.standardDeduction, 31500);
+  assert.equal(hoh.standardDeduction, 23625);
+});
+
+test("UK Sole Trader vs Ltd personal tax matches Dividend Tax engine above £100k PA taper", () => {
+  for (const annualProfit of [150000, 200000]) {
+    const ltd = calculateUkSoleTraderVsLtd({
+      annualProfit,
+      directorSalary: 12570,
+      extraLtdAccountancy: 1200,
+      taxYear: "2026/27",
+    });
+    const divCheck = calculateUkDividendTax({
+      salary: 12570,
+      dividends: ltd.ltdDividendsAvailable,
+      taxYear: "2026/27",
+    });
+    assert.ok(
+      Math.abs(ltd.ltdPersonalTax - divCheck.totalTax) < 0.01,
+      `Mismatch at £${annualProfit}: ltdPersonalTax=${ltd.ltdPersonalTax} vs divCheck.totalTax=${divCheck.totalTax}`
+    );
+  }
+});
+
 console.log(`\nAll ${passed} verification tests passed.`);

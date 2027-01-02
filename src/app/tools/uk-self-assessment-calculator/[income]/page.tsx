@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ToolLayout } from "@/components/ToolLayout";
 import { UkSelfAssessmentCalculator } from "@/components/calculators/UkSelfAssessmentCalculator";
+import { buildPageMetadata } from "@/lib/metadata";
 import { UK_INCOME_PROFILES, getUkIncomeProfile } from "@/lib/seo-pages";
 import { formatCurrency } from "@/lib/site";
 import { calculateUkSelfAssessment, calculateUkSoleTraderVsLtd } from "@/lib/tax-engine";
@@ -24,12 +25,17 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { income } = await params;
   const profile = getUkIncomeProfile(income);
-  if (!profile) return { title: "UK Self-Assessment Tax Breakdown" };
-  return {
+  if (!profile) {
+    return {
+      title: "UK Self-Assessment Tax Breakdown",
+      robots: { index: false, follow: true },
+    };
+  }
+  return buildPageMetadata({
     title: `Self-Employed Tax on ${profile.label} (UK 2026/27)`,
     description: `Calculate 2026/27 UK self-employed tax on ${profile.label} profit: Income Tax (rUK & Scotland), Class 4 NI, Payments on Account & net take-home pay.`,
-    alternates: { canonical: `/tools/uk-self-assessment-calculator/${profile.slug}` },
-  };
+    path: `/tools/uk-self-assessment-calculator/${profile.slug}`,
+  });
 }
 
 export default async function UkIncomeBreakdownPage({

@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Mail, ShieldCheck } from "lucide-react";
+import { buildPageMetadata } from "@/lib/metadata";
 import { SITE_CONFIG } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Contact Us",
   description:
     "Contact the SoleSum editorial team to report US or UK tax threshold updates, suggest a new freelancer calculator, or inquire about partnerships.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

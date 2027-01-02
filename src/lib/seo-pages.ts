@@ -50,7 +50,7 @@ const US_STATE_TAX_PROFILES_RAW: UsStateTaxProfile[] = [
     stateRulesSummary:
       "New York freelancers owe federal self-employment tax, federal income tax, and New York State income tax. If you live in New York City, you also pay NYC local income tax plus potentially the Unincorporated Business Tax (UBT) if your net business income exceeds the NYC exemption threshold.",
     localNote:
-      "If you live inside NYC, bump the state tax slider in the calculator to 9.5%–10% to account for combined NY State + NYC local tax.",
+      "If you live inside New York City, check the 'Include NYC Local Resident Income Tax' box in the calculator above to add estimated NYC local resident tax (~3.65%) on top of NY State brackets.",
   },
   {
     slug: "florida",

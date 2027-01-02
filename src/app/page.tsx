@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Calculator, CheckCircle2, Globe2, ShieldCheck } from "lucide-react";
 import { AdSlot } from "@/components/AdSlot";
@@ -6,6 +7,10 @@ import { HomeInteractiveHero } from "@/components/HomeInteractiveHero";
 import { ToolDirectoryGrid } from "@/components/ToolDirectoryGrid";
 import { TOOLS } from "@/lib/site";
 import { UK_INCOME_PROFILES, US_STATE_TAX_PROFILES } from "@/lib/seo-pages";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const FEATURED_US_SLUGS = [
   "california",

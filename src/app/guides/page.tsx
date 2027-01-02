@@ -3,13 +3,14 @@ import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { AdSlot } from "@/components/AdSlot";
 import { GUIDES } from "@/lib/guides";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "US & UK Freelancer Tax & Money Guides",
   description:
     "Plain-English guides covering US 1099 quarterly taxes, UK Self-Assessment, Sole Trader vs Limited Company, deductions, and freelance pricing.",
-  alternates: { canonical: "/guides" },
-};
+  path: "/guides",
+});
 
 export default function GuidesIndexPage() {
   return (

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { ToolLayout } from "@/components/ToolLayout";
 import { EmployeeVsFreelancerCalculator } from "@/components/calculators/EmployeeVsFreelancerCalculator";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "1099 vs. W-2 & Employee vs. Freelancer Calculator",
   description:
     "Free 1099 vs. W-2 & PAYE calculator. Compare employee salary (PTO, 401k/pension & health benefits) against a freelance rate to find your true break-even.",
-  alternates: { canonical: "/tools/employee-vs-freelancer" },
-};
+  path: "/tools/employee-vs-freelancer",
+});
 
 export default function EmployeeVsFreelancerPage() {
   return (

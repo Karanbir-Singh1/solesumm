@@ -6,6 +6,7 @@ import { AdSlot } from "@/components/AdSlot";
 import { AffiliateCard } from "@/components/AffiliateCard";
 import { JsonLd } from "@/components/JsonLd";
 import { GUIDES, getGuideBySlug } from "@/lib/guides";
+import { buildPageMetadata } from "@/lib/metadata";
 import { SITE_CONFIG, canonicalUrl } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -19,18 +20,21 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const guide = getGuideBySlug(slug);
-  if (!guide) return { title: "Guide Not Found" };
-  return {
+  if (!guide) {
+    return {
+      title: "Guide Not Found",
+      robots: { index: false, follow: true },
+    };
+  }
+  return buildPageMetadata({
     title: guide.metaTitle,
+    socialTitle: guide.title,
     description: guide.description,
-    alternates: { canonical: `/guides/${guide.slug}` },
-    openGraph: {
-      type: "article",
-      title: guide.title,
-      description: guide.description,
-      url: canonicalUrl(`/guides/${guide.slug}`),
-    },
-  };
+    path: `/guides/${guide.slug}`,
+    type: "article",
+    publishedTime: guide.datePublished,
+    modifiedTime: guide.lastModified,
+  });
 }
 
 function countGuideWords(sections: Array<{ paragraphs: string[]; bullets?: string[] }>): number {
@@ -101,6 +105,7 @@ export default async function GuideDetailPage({
       "@type": "Article",
       headline: guide.title,
       description: guide.description,
+      image: `${SITE_CONFIG.url}/solesum-logo.jpg`,
       url: pageUrl,
       mainEntityOfPage: {
         "@type": "WebPage",

@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
+import { buildPageMetadata } from "@/lib/metadata";
 import { SITE_CONFIG } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Editorial & Content Correction Policy",
   description:
     "How SoleSum researches, tests, verifies against IRS and HMRC primary sources, updates tax years, and corrects US and UK freelancer calculators.",
-  alternates: { canonical: "/editorial-policy" },
-};
+  path: "/editorial-policy",
+});
 
 export default function EditorialPolicyPage() {
   return (
@@ -33,7 +34,7 @@ export default function EditorialPolicyPage() {
             <li>
               <strong>United States:</strong>{" "}
               <a
-                href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026"
+                href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-0.5 font-medium text-emerald-700 hover:underline"

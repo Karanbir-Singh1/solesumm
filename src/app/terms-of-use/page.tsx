@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { buildPageMetadata } from "@/lib/metadata";
 import { SITE_CONFIG } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Use",
   description:
     "Terms of Use governing access to SoleSum's free US 1099 and UK sole trader tax calculators, freelance rate estimators, invoice tools, and guides.",
-  alternates: { canonical: "/terms-of-use" },
-};
+  path: "/terms-of-use",
+});
 
 export default function TermsOfUsePage() {
   return (

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { ToolLayout } from "@/components/ToolLayout";
 import { FreelanceRateCalculator } from "@/components/calculators/FreelanceRateCalculator";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Freelance Rate Calculator (US Hourly & UK Day)",
   description:
     "Free US & UK freelance rate calculator. Work backward from target take-home pay to set your hourly or UK day rate after taxes, overhead & unpaid time off.",
-  alternates: { canonical: "/tools/freelance-rate-calculator" },
-};
+  path: "/tools/freelance-rate-calculator",
+});
 
 export default function FreelanceRateCalculatorPage() {
   return (

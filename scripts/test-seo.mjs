@@ -151,7 +151,8 @@ test("Every rendered page <title> stays <= 60 chars with no brand duplication", 
 
   for (const file of walkPages(path.join("src", "app"))) {
     const src = fs.readFileSync(file, "utf8");
-    const match = src.match(/export const metadata[\s\S]*?title:\s*"([^"]+)"/);
+    const metaBlock = src.match(/export const metadata[\s\S]*?\n\}\)?;/);
+    const match = metaBlock ? metaBlock[0].match(/\btitle:\s*"([^"]+)"/) : null;
     if (match) {
       const pageTitle = match[1];
       const rendered = `${pageTitle}${brandSuffix}`;
@@ -205,6 +206,62 @@ test("Favicon suite, web manifest, and root layout icon configuration are valid 
     "/site.webmanifest",
   ]) {
     assert.ok(layoutSrc.includes(expected), `Missing ${expected} reference in src/app/layout.tsx`);
+  }
+});
+
+test("Root layout avoids canonical leakage, 404 is noindex, subpages use buildPageMetadata, and no broken gov URLs remain", () => {
+  const layoutSrc = fs.readFileSync(path.join("src", "app", "layout.tsx"), "utf8");
+  assert.ok(
+    !/canonical\s*:/.test(layoutSrc),
+    "src/app/layout.tsx must not define alternates.canonical (it leaks to 404 pages)"
+  );
+
+  const homeSrc = fs.readFileSync(path.join("src", "app", "page.tsx"), "utf8");
+  assert.ok(
+    homeSrc.includes('canonical: "/"'),
+    'src/app/page.tsx must define alternates: { canonical: "/" }'
+  );
+
+  const notFoundPath = path.join("src", "app", "not-found.tsx");
+  assert.ok(fs.existsSync(notFoundPath), "Missing src/app/not-found.tsx");
+  const notFoundSrc = fs.readFileSync(notFoundPath, "utf8");
+  assert.ok(notFoundSrc.includes("index: false"), "src/app/not-found.tsx must set index: false");
+  assert.ok(
+    !/canonical\s*:/.test(notFoundSrc),
+    "src/app/not-found.tsx must not define a canonical tag"
+  );
+
+  function walkFiles(dir) {
+    const out = [];
+    for (const entry of fs.readdirSync(dir)) {
+      const full = path.join(dir, entry);
+      if (fs.statSync(full).isDirectory()) out.push(...walkFiles(full));
+      else out.push(full);
+    }
+    return out;
+  }
+
+  for (const file of walkFiles(path.join("src", "app"))) {
+    if (path.basename(file) === "page.tsx" && file !== path.join("src", "app", "page.tsx")) {
+      const src = fs.readFileSync(file, "utf8");
+      assert.ok(
+        src.includes("buildPageMetadata("),
+        `Subpage ${file} must use buildPageMetadata() to prevent inheriting homepage OG/Twitter metadata`
+      );
+    }
+  }
+
+  for (const file of walkFiles("src")) {
+    if (!/\.(ts|tsx)$/.test(file)) continue;
+    const src = fs.readFileSync(file, "utf8");
+    assert.ok(
+      !src.includes('irs-releases-tax-inflation-adjustments-for-tax-year-2026"'),
+      `Broken IRS 2026 newsroom URL found in ${file}`
+    );
+    assert.ok(
+      !src.includes("/invoice-and-taking-payment-from-customers/"),
+      `Broken GOV.UK invoicing URL found in ${file}`
+    );
   }
 });
 

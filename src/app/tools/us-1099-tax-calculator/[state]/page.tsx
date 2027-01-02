@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ToolLayout } from "@/components/ToolLayout";
 import { Us1099TaxCalculator } from "@/components/calculators/Us1099TaxCalculator";
+import { buildPageMetadata } from "@/lib/metadata";
 import { US_STATE_TAX_PROFILES, getUsStateProfile } from "@/lib/seo-pages";
 import { formatCurrency } from "@/lib/site";
 import { calculateUs1099Tax, type UsStateCode } from "@/lib/tax-engine";
@@ -41,12 +42,17 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { state } = await params;
   const profile = getUsStateProfile(state);
-  if (!profile) return { title: "US 1099 Tax Calculator" };
-  return {
+  if (!profile) {
+    return {
+      title: "US 1099 Tax Calculator",
+      robots: { index: false, follow: true },
+    };
+  }
+  return buildPageMetadata({
     title: `${profile.name} 1099 Tax Calculator (${profile.abbr} 2026)`,
     description: `Free ${profile.name} (${profile.abbr}) 2025 & 2026 1099 tax calculator. Estimate 15.3% SE tax, federal tax, ${profile.hasIncomeTax ? `${profile.abbr} state tax` : "0% state tax"}, QBI & quarterly payments.`,
-    alternates: { canonical: `/tools/us-1099-tax-calculator/${profile.slug}` },
-  };
+    path: `/tools/us-1099-tax-calculator/${profile.slug}`,
+  });
 }
 
 export default async function UsState1099TaxPage({
@@ -126,7 +132,7 @@ export default async function UsState1099TaxPage({
         },
         {
           label: "IRS Rev. Proc. 2025-32 (2026 Federal Tax Brackets & Standard Deduction)",
-          url: "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026",
+          url: "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
         },
         {
           label: "Social Security Administration 2026 Contribution & Benefit Base ($184,500)",

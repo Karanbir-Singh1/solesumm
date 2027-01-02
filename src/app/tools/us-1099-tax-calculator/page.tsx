@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import { ToolLayout } from "@/components/ToolLayout";
 import { StateDirectory } from "@/components/StateDirectory";
 import { Us1099TaxCalculator } from "@/components/calculators/Us1099TaxCalculator";
+import { buildPageMetadata } from "@/lib/metadata";
 import { US_STATE_TAX_PROFILES } from "@/lib/seo-pages";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "1099 Tax Calculator (2026) — Federal, State & SE",
   description:
     "Free 2026 IRS 1099 tax & withholding calculator with deductions. Estimate 15.3% SE tax, federal & state income tax, QBI, and quarterly taxes owed instantly.",
-  alternates: { canonical: "/tools/us-1099-tax-calculator" },
-};
+  path: "/tools/us-1099-tax-calculator",
+});
 
 export default function Us1099TaxCalculatorPage() {
   return (
@@ -49,7 +50,7 @@ export default function Us1099TaxCalculatorPage() {
         },
         {
           label: "IRS Rev. Proc. 2025-32 (2026 Tax Brackets & Standard Deduction)",
-          url: "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026",
+          url: "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
         },
         {
           label: "SSA 2026 Social Security Wage Base ($184,500)",

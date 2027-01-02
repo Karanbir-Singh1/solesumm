@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { ToolLayout } from "@/components/ToolLayout";
 import { InvoiceGenerator } from "@/components/calculators/InvoiceGenerator";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Free Freelance Invoice Generator (US & UK PDF)",
   description:
     "Create free US 1099 or UK VAT freelance invoices with no sign-up and no watermark. Supports USD ($), GBP (£), tax lines, and instant PDF print.",
-  alternates: { canonical: "/tools/invoice-generator" },
-};
+  path: "/tools/invoice-generator",
+});
 
 export default function InvoiceGeneratorPage() {
   return (
@@ -21,7 +22,7 @@ export default function InvoiceGeneratorPage() {
       sources={[
         {
           label: "GOV.UK VAT Invoices — Required Legal Details",
-          url: "https://www.gov.uk/invoice-and-taking-payment-from-customers/invoices-what-they-must-include",
+          url: "https://www.gov.uk/invoicing-and-taking-payment-from-customers/invoices-what-they-must-include",
         },
         {
           label: "IRS Recordkeeping for Small Business & Self-Employed",

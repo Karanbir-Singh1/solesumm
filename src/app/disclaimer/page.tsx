@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { buildPageMetadata } from "@/lib/metadata";
 import { SITE_CONFIG } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Financial & Tax Disclaimer",
   description:
     "Important educational-use disclaimer covering SoleSum's US 1099 and UK sole trader tax estimates, assumptions, and professional advice guidance.",
-  alternates: { canonical: "/disclaimer" },
-};
+  path: "/disclaimer",
+});
 
 export default function DisclaimerPage() {
   return (

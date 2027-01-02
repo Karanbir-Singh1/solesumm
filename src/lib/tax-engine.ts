@@ -3,7 +3,7 @@
  * Pure TypeScript functions — runs 100% client-side in the browser and in Node.js unit tests.
  *
  * Official rate references:
- * - IRS Rev. Proc. 2024-40 (2025) & IRS 2026 Inflation Adjustments / SSA 2026 Wage Base ($184,500)
+ * - IRS Rev. Proc. 2024-40 & Public Law 119-21 (OBBBA) updated 2025 standard deductions; Rev. Proc. 2025-32 (2026) & SSA 2026 Wage Base ($184,500)
  * - California FTB 2025/2026 Personal Income Tax Brackets
  * - New York State Dept. of Taxation and Finance 2025/2026 Brackets
  * - HMRC / GOV.UK 2025/26 & 2026/27 Income Tax, Class 4 NI, Dividend Tax, and Student Loan Thresholds
@@ -52,7 +52,7 @@ function applyProgressiveBrackets(taxableIncome: number, brackets: TaxBracket[])
 // ============================================================================
 
 const US_STANDARD_DEDUCTION: Record<UsTaxYear, Record<UsFilingStatus, number>> = {
-  "2025": { single: 15000, married: 30000, hoh: 22500 },
+  "2025": { single: 15750, married: 31500, hoh: 23625 },
   "2026": { single: 16100, married: 32200, hoh: 24150 },
 };
 
@@ -594,8 +594,9 @@ export function calculateUkSoleTraderVsLtd(
 
   const divRates = UK_DIVIDEND_RATES[input.taxYear];
   const incomeUsedBeforeTaxableDivs = Math.max(salary, pa) + divAllowanceUsed;
-  const basicRoom = Math.max(0, 50270 - incomeUsedBeforeTaxableDivs);
-  const higherRoom = Math.max(0, 125140 - Math.max(incomeUsedBeforeTaxableDivs, 50270));
+  const basicCeiling = pa + 37700;
+  const basicRoom = Math.max(0, basicCeiling - incomeUsedBeforeTaxableDivs);
+  const higherRoom = Math.max(0, 125140 - Math.max(incomeUsedBeforeTaxableDivs, basicCeiling));
 
   const basicDivs = Math.min(taxableDividends, basicRoom);
   const higherDivs = Math.min(Math.max(0, taxableDividends - basicDivs), higherRoom);

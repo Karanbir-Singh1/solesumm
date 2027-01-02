@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import { ToolLayout } from "@/components/ToolLayout";
 import { UkIncomeDirectory } from "@/components/UkIncomeDirectory";
 import { UkSelfAssessmentCalculator } from "@/components/calculators/UkSelfAssessmentCalculator";
+import { buildPageMetadata } from "@/lib/metadata";
 import { UK_INCOME_PROFILES } from "@/lib/seo-pages";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "UK Self-Employed Tax Calculator 2026/27 (HMRC)",
   description:
     "Free 2026/27 UK self-employed & sole trader tax calculator. Estimate HMRC Income Tax (rUK & Scotland), Class 4 NI, Student Loans & Payments on Account.",
-  alternates: { canonical: "/tools/uk-self-assessment-calculator" },
-};
+  path: "/tools/uk-self-assessment-calculator",
+});
 
 export default function UkSelfAssessmentCalculatorPage() {
   return (

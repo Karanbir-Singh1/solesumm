@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/metadata";
 import { SITE_CONFIG } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Affiliate Disclosure",
   description:
     "Full FTC and UK CMA/ASA disclosure explaining how SoleSum links to third-party accounting, banking, and software tools without affecting calculator math.",
-  alternates: { canonical: "/affiliate-disclosure" },
-};
+  path: "/affiliate-disclosure",
+});
 
 export default function AffiliateDisclosurePage() {
   return (

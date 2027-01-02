@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { ToolLayout } from "@/components/ToolLayout";
 import { HourlyToSalaryCalculator } from "@/components/calculators/HourlyToSalaryCalculator";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Hourly to Salary Calculator & Converter (US & UK)",
   description:
     "Free online hourly-to-salary calculator & converter in USD ($) or GBP (£). Turn hourly wages (e.g., 40 hrs/week) into daily, monthly & annual pay instantly.",
-  alternates: { canonical: "/tools/hourly-to-salary-calculator" },
-};
+  path: "/tools/hourly-to-salary-calculator",
+});
 
 const WORKED_ROWS = [
   { rate: "$20/hr", fullYear: "$41,600", freelance: "$38,400", monthly: "$3,467" },
